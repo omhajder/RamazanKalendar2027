@@ -5,20 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BHCC Ramazan 2027 — Iftar Sign-Up Calendar</title>
 
-  <!-- Facebook / Open Graph Link Preview Tags -->
+  <!-- Facebook / Open Graph Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BHCC Ramazan 2027 — Iftar Sign-Up Calendar" />
   <meta property="og:description" content="Reserve your family's Iftar slot for Ramazan 2027 at the Bosnia &amp; Herzegovina Culture Center of Rochester. Live schedule and open slots." />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- QRCode.js for TV Display Mode -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
@@ -47,9 +42,7 @@
   </script>
 
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
 
     body {
       background-color: #061412;
@@ -83,20 +76,10 @@
       grid-template-columns: repeat(4, minmax(0, 0.72fr)) repeat(3, minmax(0, 1.37fr));
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #061412;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1b433c;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d4af37;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #061412; }
+    ::-webkit-scrollbar-thumb { background: #1b433c; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
 
     body.tv-mode {
       overflow: hidden;
@@ -108,9 +91,7 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.92); }
     }
-    .live-dot {
-      animation: livePulse 2.2s ease-in-out infinite;
-    }
+    .live-dot { animation: livePulse 2.2s ease-in-out infinite; }
 
     #tv-qrcode img, #tv-qrcode canvas {
       display: block;
@@ -121,10 +102,10 @@
 </head>
 <body class="islamic-pattern min-h-screen antialiased selection:bg-gold/30 selection:text-ivory">
 
-  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ==================== LOADING OVERLAY ==================== -->
+  <!-- Loading Overlay -->
   <div id="loading-overlay" class="fixed inset-0 z-[90] bg-emeraldDeep/95 backdrop-blur-sm flex flex-col items-center justify-center transition-opacity duration-500">
     <div class="w-14 h-14 rounded-2xl bg-emeraldElevated border border-gold/40 flex items-center justify-center mb-4 shadow-lg shadow-gold/10">
       <svg class="w-8 h-8 text-gold animate-pulse" viewBox="0 0 24 24" fill="currentColor">
@@ -140,10 +121,8 @@
   <!-- ===================================================================== -->
   <div id="app-view" class="min-h-screen flex flex-col">
 
-    <!-- Top Navigation / Header -->
     <header class="sticky top-0 z-40 bg-emeraldDeep/90 backdrop-blur-md border-b border-gold/15">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold/25 to-emeraldElevated border border-gold/40 flex items-center justify-center shrink-0">
             <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
@@ -153,7 +132,7 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 id="header-title" class="font-display text-2xl sm:text-3xl font-bold leading-none gold-gradient-text">BHCC Ramazan 2027</h1>
-              <span id="live-status-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
                 <span id="live-status-text">Live</span>
               </span>
@@ -162,7 +141,6 @@
           </div>
         </div>
 
-        <!-- Action Controls -->
         <div class="flex items-center gap-2 flex-wrap">
           <button onclick="manualRefresh()" class="px-3 py-2 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-ivory/15 text-xs font-semibold text-ivory/85 transition flex items-center gap-1.5" title="Refresh from Google Sheets">
             <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -176,7 +154,7 @@
             <span id="lang-label">BS / EN</span>
           </button>
 
-          <button onclick="enterTvMode()" class="px-3.5 py-2 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-gold/30 text-xs font-semibold text-gold-light transition flex items-center gap-2 shadow-sm">
+          <button onclick="enterTvMode('calendar', false)" class="px-3.5 py-2 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-gold/30 text-xs font-semibold text-gold-light transition flex items-center gap-2 shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -188,10 +166,8 @@
       </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
-
-      <!-- KPI Summary Strip -->
+      <!-- KPI Strip -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-[11px] uppercase tracking-wider text-ivory/60 font-semibold" data-i18n="openDays">Slobodni Dani / Open Days</span>
@@ -223,7 +199,7 @@
         </div>
       </section>
 
-      <!-- View Switcher & Notice Bar -->
+      <!-- View Switcher & Notice -->
       <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="inline-flex p-1 rounded-xl bg-emeraldCard border border-gold/20 self-start">
           <button id="tab-calendar" onclick="setViewMode('calendar')" class="px-4 py-2 rounded-lg text-xs font-bold transition bg-gold text-emeraldDeep shadow">
@@ -244,7 +220,7 @@
         </div>
       </section>
 
-      <!-- FULL CALENDAR VIEW (Default on Desktop) -->
+      <!-- Full Calendar View -->
       <section id="view-calendar" class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 px-1">
           <h2 id="calendar-month-label" class="font-display text-2xl text-gold-light">Februar / Mart 2027</h2>
@@ -256,7 +232,6 @@
 
         <div class="overflow-x-auto pb-2">
           <div class="min-w-[980px]">
-            <!-- Weekday Headers -->
             <div class="cal-grid-weighted gap-2 mb-2 text-center text-[11px] font-bold uppercase tracking-wider text-gold/80">
               <div class="py-2 bg-emeraldCard/70 rounded-lg border border-gold/10" data-i18n="mon">Pon / Mon</div>
               <div class="py-2 bg-emeraldCard/70 rounded-lg border border-gold/10" data-i18n="tue">Uto / Tue</div>
@@ -266,58 +241,41 @@
               <div class="py-2 bg-emeraldCard/90 rounded-lg border border-gold/30 text-gold-light" data-i18n="sat">Sub / Sat</div>
               <div class="py-2 bg-emeraldCard/90 rounded-lg border border-gold/30 text-gold-light" data-i18n="sun">Ned / Sun</div>
             </div>
-            <!-- Calendar Days Grid -->
             <div id="calendar-grid" class="cal-grid-weighted gap-2"></div>
           </div>
         </div>
       </section>
 
-      <!-- FOCUS VIEW: 12 Active Iftar Nights Grid (Default on Phones) -->
+      <!-- Focus View (12 Iftar Nights) -->
       <section id="view-focus" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
-
     </main>
 
-    <!-- Footer -->
+    <!-- Footer with Direct Copy Links for FB & AbleSign -->
     <footer class="border-t border-gold/10 bg-emeraldDeep/70 py-5 mt-6">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
         <div>&copy; <span id="footer-year">2027</span> Bosnia &amp; Herzegovina Culture Center (BHCC) &bull; Ramazan Mubarak</div>
         <div class="flex items-center gap-4 flex-wrap">
           <span id="footer-sync-time" class="text-ivory/40"></span>
-          <button onclick="copyShareLink()" class="hover:text-gold-light transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-            <span data-i18n="copyLink">Copy Sign-Up Link</span>
-          </button>
-          <button onclick="copyTvLink()" class="hover:text-gold-light transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-            </svg>
-            <span data-i18n="copyTvLink">Copy TV Display URL</span>
-          </button>
+          <button onclick="copyShareLink()" class="hover:text-gold-light transition" data-i18n="copyLink">Copy FB Sign-Up Link</button>
+          <button onclick="copyTvLink('calendar')" class="hover:text-gold-light transition">Copy TV Link 1 (Calendar)</button>
+          <button onclick="copyTvLink('nights')" class="hover:text-gold-light transition">Copy TV Link 2 (12 Nights)</button>
         </div>
       </div>
     </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!--                  55" 16:9 TV / OVERHEAD DISPLAY MODE                  -->
+  <!--                  55" 16:9 TV / ABLESIGN DISPLAY MODE                  -->
   <!-- ===================================================================== -->
   <div id="tv-view" class="hidden fixed inset-0 z-50 islamic-pattern h-screen w-screen flex flex-col p-4 xl:p-5 overflow-hidden select-none">
 
-    <!-- Subtle Hover Controls in Top-Right -->
-    <div class="fixed top-2 right-2 z-50 opacity-10 hover:opacity-100 transition-opacity flex items-center gap-2 bg-emeraldDeep/95 p-1.5 rounded-xl border border-gold/30">
+    <!-- Hover-only Controls (Hidden completely in dedicated AbleSign kiosk links) -->
+    <div id="tv-hover-bar" class="fixed top-2 right-2 z-50 opacity-0 hover:opacity-100 transition-opacity flex items-center gap-2 bg-emeraldDeep/95 p-1.5 rounded-xl border border-gold/30">
       <button onclick="toggleTvLayout()" class="px-2.5 py-1 rounded-lg bg-emeraldElevated text-gold-light text-xs font-semibold hover:bg-gold hover:text-emeraldDeep transition">
         <span id="tv-layout-label">Switch to 12-Night Zoom</span>
       </button>
-      <button onclick="manualRefresh()" class="px-2.5 py-1 rounded-lg bg-emeraldElevated text-ivory text-xs font-semibold hover:bg-emeraldCard transition">
-        Sync
-      </button>
-      <button onclick="exitTvMode()" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 text-xs font-semibold hover:bg-red-500/40 transition">
-        Exit TV Mode
-      </button>
+      <button onclick="manualRefresh()" class="px-2.5 py-1 rounded-lg bg-emeraldElevated text-ivory text-xs font-semibold hover:bg-emeraldCard transition">Sync</button>
+      <button onclick="exitTvMode()" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 text-xs font-semibold hover:bg-red-500/40 transition">Exit TV Mode</button>
     </div>
 
     <!-- TV Top Bar -->
@@ -334,7 +292,6 @@
         </div>
       </div>
 
-      <!-- Live Stats & Clock -->
       <div class="flex items-center gap-3 xl:gap-5">
         <div class="flex items-center gap-2.5">
           <div class="bg-emeraldCard/90 border border-gold/30 rounded-xl px-3.5 py-1.5 text-center">
@@ -353,13 +310,10 @@
       </div>
     </div>
 
-    <!-- TV Main Body: Left Full Calendar + Right Spotlight & QR Sidebar -->
+    <!-- TV Main Body -->
     <div class="flex-1 flex gap-4 pt-3 min-h-0">
-
-      <!-- Left Area: Full 6-Week Calendar (DEFAULT) OR 12-Night Zoom Grid -->
       <div class="flex-1 min-w-0 flex flex-col min-h-0">
-
-        <!-- DEFAULT: Full 6-Week Weighted Calendar Showing All Family Names -->
+        <!-- TV VIEW 1: Full 6-Week Calendar -->
         <div id="tv-grid-calendar" class="flex-1 flex flex-col min-h-0">
           <div class="cal-grid-weighted gap-1.5 mb-1.5 text-center text-[11px] xl:text-xs font-bold uppercase tracking-wider shrink-0">
             <div class="py-1 rounded-md bg-emeraldCard/60 text-ivory/70">Pon / Mon</div>
@@ -373,29 +327,24 @@
           <div id="tv-calendar-cells" class="cal-grid-weighted grid-rows-6 gap-1.5 flex-1 min-h-0"></div>
         </div>
 
-        <!-- ALTERNATE: 12-Night Zoomed Iftar Grid -->
+        <!-- TV VIEW 2: 12 Iftar Nights Zoomed Grid -->
         <div id="tv-grid-focus" class="hidden grid grid-cols-4 grid-rows-3 gap-3 flex-1 min-h-0"></div>
       </div>
 
-      <!-- Right Sidebar: Next Iftar Spotlight + QR Code + Contacts -->
+      <!-- Right Sidebar: QR Code + Next Iftar Spotlight + Contacts -->
       <aside class="w-64 xl:w-72 shrink-0 bg-emeraldCard/95 gold-border-glow rounded-2xl p-3.5 xl:p-4 flex flex-col justify-between text-center">
-        <!-- Live Header -->
         <div>
-          <div class="flex items-center justify-center gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> Live Calendar
-            </span>
-          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> Live Calendar
+          </span>
           <h2 class="font-display text-2xl font-bold text-gold-light leading-tight">Skenirajte za Prijavu</h2>
           <p class="text-[11px] xl:text-xs text-ivory/75 mt-0.5">Scan to Reserve a Family Iftar Slot</p>
         </div>
 
-        <!-- QR Code Box -->
         <div class="my-2 bg-white p-2.5 rounded-2xl shadow-xl mx-auto inline-block">
           <div id="tv-qrcode" class="w-36 h-36 xl:w-40 xl:h-40 flex items-center justify-center"></div>
         </div>
 
-        <!-- Upcoming Iftar Host Spotlight -->
         <div class="bg-emeraldElevated/80 rounded-xl p-2.5 border border-gold/25 text-left">
           <div class="flex items-center justify-between gap-1 border-b border-gold/15 pb-1 mb-1.5">
             <span class="text-[10px] uppercase tracking-wider text-gold-light font-bold">Sljedeći Iftar / Next</span>
@@ -404,7 +353,6 @@
           <div id="tv-next-hosts" class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px] xl:text-[11px] text-ivory/90"></div>
         </div>
 
-        <!-- Contacts -->
         <div class="space-y-1.5 border-t border-gold/20 pt-2.5">
           <div class="text-[10px] uppercase tracking-wider text-ivory/55 font-semibold">Kontakt za Izmjene / Contacts</div>
           <div id="tv-contacts" class="space-y-1 text-xs text-ivory/90"></div>
@@ -414,16 +362,14 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!--                     DAY SLOT DETAILS MODAL                            -->
-  <!-- ===================================================================== -->
+  <!-- Day Modal -->
   <div id="day-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-emeraldCard border border-gold/30 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-gold/20 flex items-start justify-between gap-3 bg-emeraldElevated/50">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h3 id="modal-day-title" class="font-display text-2xl sm:text-3xl font-bold text-gold-light leading-none">Petak, Feb 12</h3>
-            <span id="modal-day-hijri" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold/15 text-gold-light border border-gold/30">5 Ramazan</span>
+            <h3 id="modal-day-title" class="font-display text-2xl sm:text-3xl font-bold text-gold-light leading-none"></h3>
+            <span id="modal-day-hijri" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold/15 text-gold-light border border-gold/30"></span>
           </div>
           <p id="modal-day-maghrib" class="text-xs sm:text-sm text-ivory/75 mt-1.5"></p>
         </div>
@@ -434,9 +380,7 @@
           </svg>
         </button>
       </div>
-
       <div id="modal-slots-container" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 flex-1"></div>
-
       <div class="px-4 sm:px-5 py-3 border-t border-gold/15 bg-emeraldDeep/50 text-[11px] text-ivory/60 flex items-center justify-between gap-2">
         <span data-i18n="modalFooterNote">Once reserved, slots are locked. Contact Omer or Emina for changes.</span>
         <button onclick="closeDayModal()" class="px-3.5 py-1.5 rounded-lg bg-emeraldElevated hover:bg-emeraldCard border border-ivory/15 text-ivory font-semibold transition">Close</button>
@@ -444,15 +388,16 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!--                     CLAIM SLOT MODAL                                  -->
-  <!-- ===================================================================== -->
+  <!-- Claim Slot Modal -->
   <div id="slot-form-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-emeraldCard border border-gold/40 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
-      <h3 id="slot-form-title" class="font-display text-2xl font-bold text-gold-light">Reserve Family Slot</h3>
+      <h3 class="font-display text-2xl font-bold text-gold-light">Reserve Family Slot</h3>
       <p id="slot-form-subtitle" class="text-xs text-ivory/65 mt-1 mb-4"></p>
 
       <form id="slot-form" onsubmit="submitSlotForm(event)" class="space-y-4">
+        <!-- Invisible anti-bot honeypot field -->
+        <input type="text" id="input-website" tabindex="-1" autocomplete="off" class="hidden" />
+
         <div>
           <label class="block text-xs font-semibold text-ivory/85 mb-1.5">
             <span data-i18n="familyNameLabel">Ime Familije / Family Name</span> <span class="text-gold">*</span>
@@ -480,7 +425,7 @@
         </div>
 
         <div class="p-3 rounded-xl bg-gold/10 border border-gold/25 text-[11px] text-ivory/80 leading-relaxed">
-          <strong class="text-gold-light">Note:</strong> Once confirmed, this slot locks automatically so no one can accidentally overwrite it. Contact Omer or Emina for any changes or cancellations.
+          <strong class="text-gold-light">Note:</strong> Recognized BHCC families appear immediately. New family names are temporarily held pending quick confirmation from Omer or Emina.
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -493,21 +438,15 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!--                     APPLICATION LOGIC (GOOGLE SHEETS API)             -->
-  <!-- ===================================================================== -->
   <script>
     // =========================================================================
     // 1. CONFIGURATION — PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL HERE
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoIyh0gevV4enIEAoUgg-Gm-XeveK7DvwfhmL_sFTytVzVLXFEIFXLNU0JAJBZbTTu/exec";
 
-    const TV_POLL_MS = 30000;   // Refresh TV every 30 seconds
-    const APP_POLL_MS = 60000;  // Refresh interactive page every 60 seconds
+    const TV_POLL_MS = 30000;
+    const APP_POLL_MS = 60000;
 
-    // =========================================================================
-    // 2. PRE-LOADED FALLBACK DATASET (Used until Apps Script URL is connected)
-    // =========================================================================
     function buildFallback2027Dataset() {
       const rawDays = [
         { date: "2027-02-01", hijri: "23 Ša'ban", maghrib: "5:24 PM", isIftar: false, specialEvent: "" },
@@ -549,17 +488,10 @@
         { date: "2027-03-09", hijri: "30 Ramazan", maghrib: "6:11 PM", isIftar: false, specialEvent: "" },
         { date: "2027-03-10", hijri: "1 Ševval", maghrib: "6:12 PM", isIftar: false, specialEvent: "Bajram / Eid al-Fitr" },
       ];
-
       const days = {};
-      rawDays.forEach((d) => {
-        days[d.date] = { ...d, capacity: 8, slots: {} };
-      });
-
+      rawDays.forEach((d) => { days[d.date] = { ...d, capacity: 8, slots: {} }; });
       return {
-        id: "ramazan-2027",
-        year: 2027,
-        title: "BHCC Ramazan 2027",
-        subtitle: "Februar / Mart 2027",
+        id: "ramazan-2027", year: 2027, title: "BHCC Ramazan 2027", subtitle: "Februar / Mart 2027",
         contacts: [
           { name: "Omer Hajder", phone: "(315) 725-5662" },
           { name: "Emina Beslagic", phone: "(585) 305-8674" },
@@ -568,16 +500,14 @@
       };
     }
 
-    // =========================================================================
-    // 3. STATE & INTERNATIONALIZATION
-    // =========================================================================
     const isLiveApiConfigured = APPS_SCRIPT_URL.startsWith("https://script.google.com/");
 
     const appState = {
       lang: "bi",
       viewMode: window.innerWidth < 768 ? "focus" : "calendar",
       tvMode: false,
-      tvLayout: "calendar", // Full calendar by default on 55" TV
+      tvLayout: "calendar",
+      kioskLocked: false,
       season: buildFallback2027Dataset(),
       selectedDayDate: null,
       editingSlot: null,
@@ -587,82 +517,52 @@
 
     const i18n = {
       bi: {
-        refresh: "Refresh",
-        tvDisplay: "TV Display",
-        openDays: "Slobodni Dani / Open Days",
-        openSlots: "Slobodna Mjesta / Open Slots",
-        nextIftar: "Sljedeći Iftar / Next Iftar",
-        contacts: "Kontakt / Contacts",
-        iftarNightsView: "Iftar Nights",
-        fullCalendarView: "Full Calendar",
+        refresh: "Refresh", tvDisplay: "TV Display",
+        openDays: "Slobodni Dani / Open Days", openSlots: "Slobodna Mjesta / Open Slots",
+        nextIftar: "Sljedeći Iftar / Next Iftar", contacts: "Kontakt / Contacts",
+        iftarNightsView: "Iftar Nights", fullCalendarView: "Full Calendar",
         lockNotice: "Tap any open Iftar night to reserve. Slots lock once submitted; contact Omer or Emina for changes.",
-        legendIftar: "Iftar Night (Click to Sign Up)",
-        legendSpecial: "Special Event",
+        legendIftar: "Iftar Night (Click to Sign Up)", legendSpecial: "Special Event",
         mon: "Pon / Mon", tue: "Uto / Tue", wed: "Sri / Wed", thu: "Čet / Thu",
         fri: "Pet / Fri", sat: "Sub / Sat", sun: "Ned / Sun",
-        copyLink: "Copy Sign-Up Link",
-        copyTvLink: "Copy TV Display URL",
+        copyLink: "Copy FB Sign-Up Link",
         modalFooterNote: "Once reserved, slots are locked. Contact Omer or Emina for changes.",
-        familyNameLabel: "Ime Familije / Family Name",
-        phoneLabel: "Telefon / Phone Number",
-        noteLabel: "Napomena / Optional Note",
-        privateNote: "(Private — Board Only)",
-        signUpBtn: "+ Prijavi se / Sign Up",
-        reservedLabel: "Rezervisano / Reserved",
-        fullBadge: "Popunjeno / Full",
-        openBadge: "Slobodno / Open",
+        familyNameLabel: "Ime Familije / Family Name", phoneLabel: "Telefon / Phone Number",
+        noteLabel: "Napomena / Optional Note", privateNote: "(Private — Board Only)",
+        signUpBtn: "+ Prijavi se / Sign Up", reservedLabel: "Rezervisano / Reserved",
+        pendingLabel: "Na čekanju / Pending", fullBadge: "Popunjeno / Full", openBadge: "Slobodno / Open",
       },
       bs: {
-        refresh: "Osvježi",
-        tvDisplay: "TV Prikaz",
-        openDays: "Slobodni Dani",
-        openSlots: "Slobodna Mjesta",
-        nextIftar: "Sljedeći Iftar",
-        contacts: "Kontakt",
-        iftarNightsView: "Iftarske Noći",
-        fullCalendarView: "Cijeli Kalendar",
+        refresh: "Osvježi", tvDisplay: "TV Prikaz",
+        openDays: "Slobodni Dani", openSlots: "Slobodna Mjesta",
+        nextIftar: "Sljedeći Iftar", contacts: "Kontakt",
+        iftarNightsView: "Iftarske Noći", fullCalendarView: "Cijeli Kalendar",
         lockNotice: "Kliknite na slobodnu noć za prijavu. Prijavljena mjesta se zaključavaju; za izmjene pozovite Omera ili Eminu.",
-        legendIftar: "Iftarska Noć (Klik za Prijavu)",
-        legendSpecial: "Poseban Događaj",
+        legendIftar: "Iftarska Noć (Klik za Prijavu)", legendSpecial: "Poseban Događaj",
         mon: "Ponedjeljak", tue: "Utorak", wed: "Srijeda", thu: "Četvrtak",
         fri: "Petak", sat: "Subota", sun: "Nedjelja",
-        copyLink: "Kopiraj Link za Prijavu",
-        copyTvLink: "Kopiraj TV Link",
+        copyLink: "Kopiraj FB Link",
         modalFooterNote: "Prijavljena mjesta su zaključana. Za izmjene pozovite Omera ili Eminu.",
-        familyNameLabel: "Ime Familije",
-        phoneLabel: "Broj Telefona",
-        noteLabel: "Napomena (Opcionalno)",
-        privateNote: "(Privatno — Samo za Odbor)",
-        signUpBtn: "+ Prijavi se",
-        reservedLabel: "Rezervisano",
-        fullBadge: "Popunjeno",
-        openBadge: "Slobodno",
+        familyNameLabel: "Ime Familije", phoneLabel: "Broj Telefona",
+        noteLabel: "Napomena (Opcionalno)", privateNote: "(Privatno — Samo za Odbor)",
+        signUpBtn: "+ Prijavi se", reservedLabel: "Rezervisano",
+        pendingLabel: "Na čekanju", fullBadge: "Popunjeno", openBadge: "Slobodno",
       },
       en: {
-        refresh: "Refresh",
-        tvDisplay: "TV Display",
-        openDays: "Open Iftar Days",
-        openSlots: "Remaining Slots",
-        nextIftar: "Next Iftar",
-        contacts: "Board Contacts",
-        iftarNightsView: "Iftar Nights",
-        fullCalendarView: "Full Calendar",
+        refresh: "Refresh", tvDisplay: "TV Display",
+        openDays: "Open Iftar Days", openSlots: "Remaining Slots",
+        nextIftar: "Next Iftar", contacts: "Board Contacts",
+        iftarNightsView: "Iftar Nights", fullCalendarView: "Full Calendar",
         lockNotice: "Click any open Iftar night to sign up. Once reserved, slots lock; contact Omer or Emina to modify.",
-        legendIftar: "Iftar Night (Click to Sign Up)",
-        legendSpecial: "Special Event",
+        legendIftar: "Iftar Night (Click to Sign Up)", legendSpecial: "Special Event",
         mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday",
         fri: "Friday", sat: "Saturday", sun: "Sunday",
-        copyLink: "Copy Sign-Up Link",
-        copyTvLink: "Copy TV Display URL",
+        copyLink: "Copy FB Sign-Up Link",
         modalFooterNote: "Once reserved, slots are locked. Contact Omer or Emina for changes.",
-        familyNameLabel: "Family Name",
-        phoneLabel: "Phone Number",
-        noteLabel: "Optional Note",
-        privateNote: "(Private — Board Only)",
-        signUpBtn: "+ Sign Up",
-        reservedLabel: "Reserved",
-        fullBadge: "Full",
-        openBadge: "Open",
+        familyNameLabel: "Family Name", phoneLabel: "Phone Number",
+        noteLabel: "Optional Note", privateNote: "(Private — Board Only)",
+        signUpBtn: "+ Sign Up", reservedLabel: "Reserved",
+        pendingLabel: "Pending Review", fullBadge: "Full", openBadge: "Open",
       },
     };
 
@@ -671,17 +571,11 @@
     const DAY_SHORT_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    function t(key) {
-      return i18n[appState.lang]?.[key] || i18n.bi[key] || key;
-    }
+    function t(key) { return i18n[appState.lang]?.[key] || i18n.bi[key] || key; }
 
     function getLocalIsoDate() {
       const now = new Date();
-      return (
-        now.getFullYear() + "-" +
-        String(now.getMonth() + 1).padStart(2, "0") + "-" +
-        String(now.getDate()).padStart(2, "0")
-      );
+      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     }
 
     function parseIsoDate(iso) {
@@ -720,11 +614,16 @@
     function escapeHtml(str) {
       if (!str) return "";
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function getCleanBaseUrl() {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      url.pathname = url.pathname.replace(/(index|tv-calendar|tv-nights)\.html$/i, "");
+      return url.toString();
     }
 
     function showToast(message, type = "success") {
@@ -733,6 +632,8 @@
       const colors =
         type === "error"
           ? "bg-red-950/95 border-red-400/50 text-red-100"
+          : type === "warning"
+          ? "bg-amber-950/95 border-amber-400/60 text-amber-100"
           : type === "info"
           ? "bg-emeraldElevated/95 border-gold/50 text-ivory"
           : "bg-emerald-950/95 border-emerald-400/50 text-emerald-100";
@@ -745,11 +646,21 @@
       setTimeout(() => {
         toast.classList.add("opacity-0", "translate-y-2");
         setTimeout(() => toast.remove(), 300);
-      }, 3800);
+      }, 4500);
+    }
+
+    function formatSlotChip(i, s, sizeClass) {
+      if (s && s.familyName) {
+        if (s.pending) {
+          return `<div class="truncate ${sizeClass} text-amber-300/90 italic font-medium"><span class="text-amber-400 font-bold mr-1">${i}.</span>${escapeHtml(s.familyName)}</div>`;
+        }
+        return `<div class="truncate ${sizeClass} text-ivory font-semibold"><span class="text-gold font-bold mr-1">${i}.</span>${escapeHtml(s.familyName)}</div>`;
+      }
+      return `<div class="truncate ${sizeClass} text-emerald-300/60 italic"><span class="text-emerald-400/45 mr-1">${i}.</span>Open</div>`;
     }
 
     // =========================================================================
-    // 4. GOOGLE SHEETS SYNC ENGINE
+    // 2. GOOGLE SHEETS SYNC
     // =========================================================================
     async function fetchSheetData(silent = false) {
       if (!isLiveApiConfigured) {
@@ -781,30 +692,26 @@
 
     function startPolling() {
       if (appState.pollTimer) clearInterval(appState.pollTimer);
-      const interval = appState.tvMode ? TV_POLL_MS : APP_POLL_MS;
-      appState.pollTimer = setInterval(() => fetchSheetData(true), interval);
+      appState.pollTimer = setInterval(() => fetchSheetData(true), appState.tvMode ? TV_POLL_MS : APP_POLL_MS);
     }
 
     function hideLoader() {
       const loader = document.getElementById("loading-overlay");
       if (loader && !loader.classList.contains("hidden")) {
         loader.classList.add("opacity-0", "pointer-events-none");
-        setTimeout(() => loader.classList.add("hidden"), 450);
+        setTimeout(() => loader.classList.add("hidden"), 400);
       }
     }
 
     // =========================================================================
-    // 5. RENDERING ENGINE (APP + 55" TV + MODALS)
+    // 3. RENDERING
     // =========================================================================
     function renderAll() {
       const season = appState.season;
       const allDays = getSortedDays(season);
       const iftarDays = allDays.filter((d) => d.isIftar);
 
-      let totalSlots = 0;
-      let filledSlots = 0;
-      let openDaysCount = 0;
-
+      let totalSlots = 0, filledSlots = 0, openDaysCount = 0;
       iftarDays.forEach((d) => {
         const cap = d.capacity || 8;
         const filled = countFilledSlots(d);
@@ -817,7 +724,6 @@
       const todayIso = getLocalIsoDate();
       const nextIftar = iftarDays.find((d) => d.date >= todayIso) || iftarDays[0];
 
-      // Header & KPIs
       document.getElementById("header-title").textContent = season.title;
       document.getElementById("header-subtitle").textContent = `Bosnia & Herzegovina Culture Center • ${season.subtitle}`;
       document.getElementById("calendar-month-label").textContent = season.subtitle;
@@ -834,22 +740,17 @@
       }
 
       document.getElementById("kpi-contacts").innerHTML = (season.contacts || [])
-        .map(
-          (c) => `
+        .map((c) => `
           <div class="flex items-center justify-between gap-2">
             <span class="font-semibold text-ivory/90 truncate">${escapeHtml(c.name)}</span>
             <a href="tel:${escapeHtml(c.phone.replace(/[^0-9+]/g, ""))}" class="text-gold-light hover:underline shrink-0">${escapeHtml(c.phone)}</a>
-          </div>`
-        )
+          </div>`)
         .join("");
 
       document.getElementById("tab-focus").innerHTML = `<span>${t("iftarNightsView")} (${iftarDays.length})</span>`;
-
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (key && key !== "iftarNightsView") {
-          el.textContent = t(key);
-        }
+        if (key && key !== "iftarNightsView") el.textContent = t(key);
       });
 
       if (appState.lastSynced) {
@@ -873,8 +774,7 @@
       if (!allDays.length) return;
 
       const firstDate = parseIsoDate(allDays[0].date);
-      const jsDay = firstDate.getDay();
-      const leadingBlanks = jsDay === 0 ? 6 : jsDay - 1;
+      const leadingBlanks = firstDate.getDay() === 0 ? 6 : firstDate.getDay() - 1;
       const todayIso = getLocalIsoDate();
 
       let html = "";
@@ -884,8 +784,6 @@
 
       allDays.forEach((day) => {
         const dt = parseIsoDate(day.date);
-        const dayNum = dt.getDate();
-        const mon = MONTH_SHORT[dt.getMonth()];
         const cap = day.capacity || 8;
         const filled = countFilledSlots(day);
         const isFull = filled >= cap;
@@ -895,28 +793,21 @@
         if (day.isIftar) {
           let slotsList = "";
           for (let i = 1; i <= cap; i++) {
-            const s = day.slots?.[String(i)];
-            if (s && s.familyName) {
-              slotsList += `<div class="truncate text-[11px] text-ivory font-medium"><span class="text-gold font-bold mr-1">${i}.</span>${escapeHtml(s.familyName)}</div>`;
-            } else {
-              slotsList += `<div class="truncate text-[11px] text-emerald-300/60 italic"><span class="text-emerald-400/50 mr-1">${i}.</span>Open</div>`;
-            }
+            slotsList += formatSlotChip(i, day.slots?.[String(i)], "text-[11px]");
           }
           bodyHtml = `
             <div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-0.5 flex-1 content-start">${slotsList}</div>
             <div class="mt-2 pt-1.5 border-t border-gold/15 flex items-center justify-between text-[10px] font-bold">
               <span class="${isFull ? "text-gold" : "text-emerald-300"}">${isFull ? t("fullBadge") : `${cap - filled} ${t("openBadge")}`}</span>
               <span class="text-gold-light">${filled}/${cap}</span>
-            </div>
-          `;
+            </div>`;
         } else if (day.specialEvent) {
           bodyHtml = `
             <div class="my-auto py-2">
               <div class="px-2 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-[11px] font-bold text-emerald-200 text-center leading-snug">
                 ${escapeHtml(day.specialEvent)}
               </div>
-            </div>
-          `;
+            </div>`;
         } else {
           bodyHtml = `<div class="my-auto text-[11px] text-ivory/25 text-center">Nema Iftara</div>`;
         }
@@ -927,22 +818,18 @@
           ? "bg-emerald-950/60 border-emerald-400/40"
           : "bg-emeraldDeep/50 border-ivory/10 opacity-75";
 
-        const todayRing = isToday ? "ring-2 ring-gold-light" : "";
-
         html += `
-          <div ${day.isIftar ? `onclick="openDayModal('${day.date}')"` : ""} class="rounded-xl border p-2.5 min-h-[148px] flex flex-col justify-between transition ${cardClass} ${todayRing}">
+          <div ${day.isIftar ? `onclick="openDayModal('${day.date}')"` : ""} class="rounded-xl border p-2.5 min-h-[148px] flex flex-col justify-between transition ${cardClass} ${isToday ? "ring-2 ring-gold-light" : ""}">
             <div>
               <div class="flex items-start justify-between gap-1">
-                <span class="text-xs font-extrabold ${day.isIftar ? "text-ivory" : "text-ivory/75"}">${mon} ${dayNum}</span>
+                <span class="text-xs font-extrabold ${day.isIftar ? "text-ivory" : "text-ivory/75"}">${MONTH_SHORT[dt.getMonth()]} ${dt.getDate()}</span>
                 <span class="text-[10px] font-semibold text-gold/90">${escapeHtml(day.hijri)}</span>
               </div>
               <div class="text-[10px] text-ivory/55 mt-0.5">Maghrib ${escapeHtml(day.maghrib)}</div>
             </div>
             ${bodyHtml}
-          </div>
-        `;
+          </div>`;
       });
-
       grid.innerHTML = html;
     }
 
@@ -953,113 +840,83 @@
         return;
       }
 
-      container.innerHTML = iftarDays
-        .map((day) => {
-          const cap = day.capacity || 8;
-          const filled = countFilledSlots(day);
-          const pct = Math.round((filled / cap) * 100);
-          const isFull = filled >= cap;
+      container.innerHTML = iftarDays.map((day) => {
+        const cap = day.capacity || 8;
+        const filled = countFilledSlots(day);
+        const pct = Math.round((filled / cap) * 100);
+        const isFull = filled >= cap;
 
-          let slotsHtml = "";
-          for (let i = 1; i <= cap; i++) {
-            const s = day.slots?.[String(i)];
-            if (s && s.familyName) {
-              slotsHtml += `<div class="truncate text-xs text-ivory font-medium"><span class="text-gold font-bold mr-1">${i}.</span>${escapeHtml(s.familyName)}</div>`;
-            } else {
-              slotsHtml += `<div class="truncate text-xs text-emerald-300/65 italic"><span class="text-emerald-400/50 mr-1">${i}.</span>Open / Slobodno</div>`;
-            }
-          }
+        let slotsHtml = "";
+        for (let i = 1; i <= cap; i++) {
+          slotsHtml += formatSlotChip(i, day.slots?.[String(i)], "text-xs");
+        }
 
-          return `
-            <div onclick="openDayModal('${day.date}')" class="group cursor-pointer bg-emeraldCard/90 hover:bg-emeraldElevated/90 gold-border-glow rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-gold-light">${escapeHtml(day.hijri)}</div>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-ivory mt-0.5 group-hover:text-gold-light transition">${formatDisplayDate(day.date)}</h3>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${
-                    isFull
-                      ? "bg-ivory/10 text-ivory/60 border border-ivory/15"
-                      : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                  }">
-                    ${isFull ? t("fullBadge") : `${cap - filled} ${t("openBadge")}`}
-                  </span>
+        return `
+          <div onclick="openDayModal('${day.date}')" class="group cursor-pointer bg-emeraldCard/90 hover:bg-emeraldElevated/90 gold-border-glow rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-gold-light">${escapeHtml(day.hijri)}</div>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-ivory mt-0.5 group-hover:text-gold-light transition">${formatDisplayDate(day.date)}</h3>
                 </div>
-
-                <div class="mt-1.5 text-xs text-ivory/70">
-                  Maghrib / Iftar: <strong class="text-ivory">${escapeHtml(day.maghrib)}</strong>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${
+                  isFull ? "bg-ivory/10 text-ivory/60 border border-ivory/15" : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                }">${isFull ? t("fullBadge") : `${cap - filled} ${t("openBadge")}`}</span>
+              </div>
+              <div class="mt-1.5 text-xs text-ivory/70">Maghrib / Iftar: <strong class="text-ivory">${escapeHtml(day.maghrib)}</strong></div>
+              <div class="mt-3">
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="text-ivory/60 font-medium">${filled} of ${cap} families</span>
+                  <span class="text-gold-light font-bold">${pct}%</span>
                 </div>
-
-                <div class="mt-3">
-                  <div class="flex items-center justify-between text-[11px] mb-1">
-                    <span class="text-ivory/60 font-medium">${filled} of ${cap} families</span>
-                    <span class="text-gold-light font-bold">${pct}%</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-emeraldDeep overflow-hidden border border-ivory/5">
-                    <div class="h-full rounded-full transition-all duration-500 ${
-                      isFull ? "bg-gold" : "bg-gradient-to-r from-emerald-500 to-gold"
-                    }" style="width: ${pct}%"></div>
-                  </div>
-                </div>
-
-                <div class="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1">
-                  ${slotsHtml}
+                <div class="w-full h-2 rounded-full bg-emeraldDeep overflow-hidden border border-ivory/5">
+                  <div class="h-full rounded-full transition-all duration-500 ${isFull ? "bg-gold" : "bg-gradient-to-r from-emerald-500 to-gold"}" style="width: ${pct}%"></div>
                 </div>
               </div>
-
-              <div class="mt-4 pt-3 border-t border-gold/15 flex items-center justify-between text-xs font-semibold">
-                <span class="${isFull ? "text-ivory/50" : "text-gold-light"}">
-                  ${isFull ? "View Roster" : t("signUpBtn")}
-                </span>
-                <svg class="w-4 h-4 text-gold/70 group-hover:text-gold-light group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </div>
+              <div class="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1">${slotsHtml}</div>
             </div>
-          `;
-        })
-        .join("");
+            <div class="mt-4 pt-3 border-t border-gold/15 flex items-center justify-between text-xs font-semibold">
+              <span class="${isFull ? "text-ivory/50" : "text-gold-light"}">${isFull ? "View Roster" : t("signUpBtn")}</span>
+              <svg class="w-4 h-4 text-gold/70 group-hover:text-gold-light group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     function renderTvView(season, allDays, iftarDays, openDaysCount, remainingSlots, totalSlots, nextIftar) {
-      document.getElementById("tv-title").textContent = `${season.title} — Kalendar Iftara`;
+      const isNightsView = appState.tvLayout === "nights";
+      document.getElementById("tv-title").textContent = isNightsView
+        ? `${season.title} — Iftarske Noći (12 Nights)`
+        : `${season.title} — Kalendar Iftara`;
       document.getElementById("tv-subtitle").textContent = season.subtitle;
       document.getElementById("tv-open-days").textContent = `${openDaysCount} / ${iftarDays.length}`;
       document.getElementById("tv-open-slots").textContent = `${remainingSlots} / ${totalSlots}`;
 
-      // Next Iftar Spotlight in TV Sidebar
       if (nextIftar) {
         document.getElementById("tv-next-iftar-meta").textContent = `${formatShortDate(nextIftar.date)} • ${nextIftar.maghrib}`;
         const cap = nextIftar.capacity || 8;
         let nextHtml = "";
         for (let i = 1; i <= cap; i++) {
-          const s = nextIftar.slots?.[String(i)];
-          if (s && s.familyName) {
-            nextHtml += `<div class="truncate text-ivory font-medium"><span class="text-gold font-bold mr-1">${i}.</span>${escapeHtml(s.familyName)}</div>`;
-          } else {
-            nextHtml += `<div class="truncate text-emerald-300/65 italic"><span class="text-emerald-400/50 mr-1">${i}.</span>Open</div>`;
-          }
+          nextHtml += formatSlotChip(i, nextIftar.slots?.[String(i)], "text-[10px] xl:text-[11px]");
         }
         document.getElementById("tv-next-hosts").innerHTML = nextHtml;
       }
 
       document.getElementById("tv-contacts").innerHTML = (season.contacts || [])
-        .map(
-          (c) => `
+        .map((c) => `
           <div class="flex items-center justify-between gap-2 bg-emeraldDeep/65 px-2.5 py-1.5 rounded-lg border border-ivory/10">
             <span class="font-semibold text-ivory truncate">${escapeHtml(c.name)}</span>
             <span class="text-gold-light font-bold shrink-0">${escapeHtml(c.phone)}</span>
-          </div>`
-        )
+          </div>`)
         .join("");
 
-      // TV FULL 6-WEEK CALENDAR (Shows all family names on every Iftar night)
+      // TV VIEW 1: Full 6-Week Calendar
       const tvCal = document.getElementById("tv-calendar-cells");
       if (allDays.length) {
         const firstDate = parseIsoDate(allDays[0].date);
-        const jsDay = firstDate.getDay();
-        const leadingBlanks = jsDay === 0 ? 6 : jsDay - 1;
+        const leadingBlanks = firstDate.getDay() === 0 ? 6 : firstDate.getDay() - 1;
         const todayIso = getLocalIsoDate();
 
         let calHtml = "";
@@ -1079,27 +936,20 @@
           if (day.isIftar) {
             let slotsHtml = "";
             for (let i = 1; i <= cap; i++) {
-              const s = day.slots?.[String(i)];
-              if (s && s.familyName) {
-                slotsHtml += `<div class="truncate text-[10px] xl:text-[11px] leading-tight text-ivory font-semibold"><span class="text-gold mr-0.5">${i}.</span>${escapeHtml(s.familyName)}</div>`;
-              } else {
-                slotsHtml += `<div class="truncate text-[10px] xl:text-[11px] leading-tight text-emerald-300/60 italic"><span class="text-emerald-400/45 mr-0.5">${i}.</span>Open</div>`;
-              }
+              slotsHtml += formatSlotChip(i, day.slots?.[String(i)], "text-[10px] xl:text-[11px] leading-tight");
             }
             innerBody = `
               <div class="grid grid-cols-2 gap-x-1.5 gap-y-0.5 flex-1 content-start overflow-hidden my-1">${slotsHtml}</div>
               <div class="w-full h-1 rounded-full bg-emeraldDeep overflow-hidden shrink-0">
                 <div class="h-full ${isFull ? "bg-gold" : "bg-emerald-400"}" style="width: ${pct}%"></div>
-              </div>
-            `;
+              </div>`;
           } else if (day.specialEvent) {
             innerBody = `
               <div class="my-auto text-center px-1">
                 <div class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/35 text-[10px] xl:text-[11px] font-bold text-emerald-200 leading-tight">
                   ${escapeHtml(day.specialEvent)}
                 </div>
-              </div>
-            `;
+              </div>`;
           } else {
             innerBody = `<div class="my-auto text-center text-[10px] text-ivory/25">Nema Iftara</div>`;
           }
@@ -1126,52 +976,41 @@
                 }
               </div>
               ${innerBody}
-            </div>
-          `;
+            </div>`;
         });
-
         tvCal.innerHTML = calHtml;
       }
 
-      // TV 12-Night Zoomed Grid (Optional alternate layout)
+      // TV VIEW 2: 12 Iftar Nights Zoomed Grid
       const tvFocus = document.getElementById("tv-grid-focus");
-      tvFocus.innerHTML = iftarDays
-        .slice(0, 12)
-        .map((day) => {
-          const cap = day.capacity || 8;
-          const filled = countFilledSlots(day);
-          const pct = Math.round((filled / cap) * 100);
-          const isFull = filled >= cap;
+      tvFocus.innerHTML = iftarDays.slice(0, 12).map((day) => {
+        const cap = day.capacity || 8;
+        const filled = countFilledSlots(day);
+        const pct = Math.round((filled / cap) * 100);
+        const isFull = filled >= cap;
 
-          let slotsHtml = "";
-          for (let i = 1; i <= cap; i++) {
-            const s = day.slots?.[String(i)];
-            if (s && s.familyName) {
-              slotsHtml += `<div class="truncate text-xs xl:text-sm text-ivory font-medium"><span class="text-gold font-bold mr-1">${i}.</span>${escapeHtml(s.familyName)}</div>`;
-            } else {
-              slotsHtml += `<div class="truncate text-xs xl:text-sm text-emerald-300/65 italic"><span class="text-emerald-400/50 mr-1">${i}.</span>Open / Slobodno</div>`;
-            }
-          }
+        let slotsHtml = "";
+        for (let i = 1; i <= cap; i++) {
+          slotsHtml += formatSlotChip(i, day.slots?.[String(i)], "text-xs xl:text-sm leading-snug");
+        }
 
-          return `
-            <div class="bg-emeraldCard/90 gold-border-glow rounded-xl p-3 flex flex-col justify-between overflow-hidden">
-              <div class="flex items-center justify-between gap-1 border-b border-gold/20 pb-1.5 mb-1.5 shrink-0">
-                <div>
-                  <div class="text-base xl:text-lg font-extrabold text-ivory leading-none">${formatShortDate(day.date)}</div>
-                  <div class="text-xs text-gold-light mt-0.5">${escapeHtml(day.hijri)} &bull; ${escapeHtml(day.maghrib)}</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${
-                  isFull ? "bg-gold/20 text-gold-light" : "bg-emerald-500/20 text-emerald-300"
-                }">${filled}/${cap}</span>
+        return `
+          <div class="bg-emeraldCard/95 gold-border-glow rounded-xl p-3 flex flex-col justify-between overflow-hidden">
+            <div class="flex items-center justify-between gap-1 border-b border-gold/25 pb-1.5 mb-1.5 shrink-0">
+              <div>
+                <div class="text-base xl:text-lg font-extrabold text-ivory leading-none">${formatShortDate(day.date)}</div>
+                <div class="text-xs text-gold-light mt-0.5">${escapeHtml(day.hijri)} &bull; ${escapeHtml(day.maghrib)}</div>
               </div>
-              <div class="grid grid-cols-2 gap-x-2 gap-y-1 flex-1 content-start overflow-hidden">${slotsHtml}</div>
-              <div class="w-full h-1.5 rounded-full bg-emeraldDeep mt-1.5 overflow-hidden shrink-0">
-                <div class="h-full ${isFull ? "bg-gold" : "bg-emerald-400"}" style="width: ${pct}%"></div>
-              </div>
+              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${
+                isFull ? "bg-gold/20 text-gold-light" : "bg-emerald-500/20 text-emerald-300"
+              }">${filled}/${cap}</span>
             </div>
-          `;
-        })
-        .join("");
+            <div class="grid grid-cols-2 gap-x-2.5 gap-y-1 flex-1 content-start overflow-hidden">${slotsHtml}</div>
+            <div class="w-full h-1.5 rounded-full bg-emeraldDeep mt-1.5 overflow-hidden shrink-0">
+              <div class="h-full ${isFull ? "bg-gold" : "bg-emerald-400"}" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     function renderDayModal(dateIso) {
@@ -1191,24 +1030,20 @@
         const isFilled = !!(slot && slot.familyName);
 
         if (isFilled) {
+          const isPending = !!slot.pending;
           html += `
-            <div class="p-3.5 rounded-xl bg-emeraldDeep/85 border border-gold/25 flex items-center justify-between gap-3">
+            <div class="p-3.5 rounded-xl bg-emeraldDeep/85 border ${isPending ? "border-amber-400/40" : "border-gold/25"} flex items-center justify-between gap-3">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-extrabold text-gold">${i}. Familija</span>
-                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-ivory/10 text-[10px] text-ivory/60">
-                    <svg class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    Locked
-                  </span>
+                  <span class="text-xs font-extrabold ${isPending ? "text-amber-300" : "text-gold"}">${i}. Familija</span>
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] ${
+                    isPending ? "bg-amber-500/20 text-amber-200" : "bg-ivory/10 text-ivory/60"
+                  }">${isPending ? t("pendingLabel") : "Locked"}</span>
                 </div>
-                <div class="text-sm sm:text-base font-bold text-ivory mt-0.5 truncate">${escapeHtml(slot.familyName)}</div>
+                <div class="text-sm sm:text-base font-bold ${isPending ? "text-amber-200/90 italic" : "text-ivory"} mt-0.5 truncate">${escapeHtml(slot.familyName)}</div>
               </div>
-              <div class="text-[11px] text-ivory/45 font-semibold shrink-0">${t("reservedLabel")}</div>
-            </div>
-          `;
+              <div class="text-[11px] text-ivory/45 font-semibold shrink-0">${isPending ? t("pendingLabel") : t("reservedLabel")}</div>
+            </div>`;
         } else {
           html += `
             <div class="p-3.5 rounded-xl bg-emeraldElevated/40 border border-dashed border-emerald-400/35 hover:border-gold/60 transition flex items-center justify-between gap-3">
@@ -1219,16 +1054,14 @@
               <button onclick="openSlotForm('${day.date}', ${i})" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold transition shadow-md shadow-gold/10 shrink-0">
                 ${t("signUpBtn")}
               </button>
-            </div>
-          `;
+            </div>`;
         }
       }
-
       container.innerHTML = html;
     }
 
     // =========================================================================
-    // 6. INTERACTION HANDLERS
+    // 4. INTERACTION & TV MODE CONTROLS
     // =========================================================================
     function updateTvClock() {
       const now = new Date();
@@ -1243,11 +1076,9 @@
       const qrContainer = document.getElementById("tv-qrcode");
       if (!qrContainer) return;
       qrContainer.innerHTML = "";
-      const url = new URL(window.location.href);
-      url.searchParams.delete("mode");
       try {
         new QRCode(qrContainer, {
-          text: url.toString(),
+          text: getCleanBaseUrl(),
           width: 148,
           height: 148,
           colorDark: "#061412",
@@ -1258,6 +1089,49 @@
       } catch (e) {
         qrContainer.innerHTML = `<div class="text-xs text-emeraldDeep font-bold p-2">Scan URL</div>`;
       }
+    }
+
+    function applyTvLayout(layout) {
+      appState.tvLayout = layout === "nights" ? "nights" : "calendar";
+      const focusGrid = document.getElementById("tv-grid-focus");
+      const calGrid = document.getElementById("tv-grid-calendar");
+      const label = document.getElementById("tv-layout-label");
+
+      if (appState.tvLayout === "calendar") {
+        calGrid.classList.remove("hidden");
+        focusGrid.classList.add("hidden");
+        label.textContent = "Switch to 12-Night Zoom";
+      } else {
+        calGrid.classList.add("hidden");
+        focusGrid.classList.remove("hidden");
+        label.textContent = "Switch to Full Calendar";
+      }
+    }
+
+    function enterTvMode(layout = "calendar", kioskLocked = false) {
+      appState.tvMode = true;
+      appState.kioskLocked = kioskLocked;
+      applyTvLayout(layout);
+      document.body.classList.add("tv-mode");
+      document.getElementById("app-view").classList.add("hidden");
+      document.getElementById("tv-view").classList.remove("hidden");
+      document.getElementById("tv-hover-bar").classList.toggle("hidden", kioskLocked);
+      if (!qrGenerated) generateTvQrCode();
+      renderAll();
+      startPolling();
+    }
+
+    function exitTvMode() {
+      appState.tvMode = false;
+      document.body.classList.remove("tv-mode");
+      document.getElementById("tv-view").classList.add("hidden");
+      document.getElementById("app-view").classList.remove("hidden");
+      startPolling();
+    }
+
+    function toggleTvLayout() {
+      applyTvLayout(appState.tvLayout === "calendar" ? "nights" : "calendar");
+      renderAll();
     }
 
     function setViewMode(mode) {
@@ -1282,44 +1156,9 @@
 
     function toggleLanguage() {
       const order = ["bi", "bs", "en"];
-      const next = order[(order.indexOf(appState.lang) + 1) % order.length];
-      appState.lang = next;
-      document.getElementById("lang-label").textContent = next === "bi" ? "BS / EN" : next.toUpperCase();
+      appState.lang = order[(order.indexOf(appState.lang) + 1) % order.length];
+      document.getElementById("lang-label").textContent = appState.lang === "bi" ? "BS / EN" : appState.lang.toUpperCase();
       renderAll();
-    }
-
-    function enterTvMode() {
-      appState.tvMode = true;
-      document.body.classList.add("tv-mode");
-      document.getElementById("app-view").classList.add("hidden");
-      document.getElementById("tv-view").classList.remove("hidden");
-      if (!qrGenerated) generateTvQrCode();
-      renderAll();
-      startPolling();
-    }
-
-    function exitTvMode() {
-      appState.tvMode = false;
-      document.body.classList.remove("tv-mode");
-      document.getElementById("tv-view").classList.add("hidden");
-      document.getElementById("app-view").classList.remove("hidden");
-      startPolling();
-    }
-
-    function toggleTvLayout() {
-      appState.tvLayout = appState.tvLayout === "calendar" ? "focus" : "calendar";
-      const focusGrid = document.getElementById("tv-grid-focus");
-      const calGrid = document.getElementById("tv-grid-calendar");
-      const label = document.getElementById("tv-layout-label");
-      if (appState.tvLayout === "calendar") {
-        calGrid.classList.remove("hidden");
-        focusGrid.classList.add("hidden");
-        label.textContent = "Switch to 12-Night Zoom";
-      } else {
-        calGrid.classList.add("hidden");
-        focusGrid.classList.remove("hidden");
-        label.textContent = "Switch to Full Calendar";
-      }
     }
 
     function manualRefresh() {
@@ -1345,12 +1184,12 @@
         showToast("This slot is already reserved and locked.", "error");
         return;
       }
-
       appState.editingSlot = { date: dateIso, slotNum };
       document.getElementById("slot-form-subtitle").textContent = `${formatShortDate(dateIso)} (${day.hijri}) • ${slotNum}. Familija`;
       document.getElementById("input-family-name").value = "";
       document.getElementById("input-family-phone").value = "";
       document.getElementById("input-family-note").value = "";
+      document.getElementById("input-website").value = "";
       document.getElementById("slot-form-modal").classList.remove("hidden");
       setTimeout(() => document.getElementById("input-family-name").focus(), 50);
     }
@@ -1368,6 +1207,7 @@
       const familyName = document.getElementById("input-family-name").value.trim();
       const phone = document.getElementById("input-family-phone").value.trim();
       const note = document.getElementById("input-family-note").value.trim();
+      const website = document.getElementById("input-website").value.trim();
 
       if (!familyName) {
         showToast("Please enter a family name.", "error");
@@ -1380,11 +1220,10 @@
 
       try {
         if (isLiveApiConfigured) {
-          // Use text/plain to avoid CORS preflight with Google Apps Script Web Apps
           const res = await fetch(APPS_SCRIPT_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ date, slotNum, familyName, phone, note }),
+            body: JSON.stringify({ date, slotNum, familyName, phone, note, website }),
           });
           const result = await res.json();
           if (!result.ok) {
@@ -1396,15 +1235,19 @@
             }
             throw new Error(result.error || "Save failed");
           }
+
           await fetchSheetData(true);
+          if (result.status === "pending") {
+            showToast(`Slot held for ${formatShortDate(date)}! Omer/Emina have been notified to confirm your name.`, "warning");
+          } else {
+            showToast(`Hvala! ${familyName} confirmed for ${formatShortDate(date)}.`, "success");
+          }
         } else {
-          // Local demo fallback
           if (!appState.season.days[date].slots) appState.season.days[date].slots = {};
           appState.season.days[date].slots[String(slotNum)] = { familyName };
           renderAll();
+          showToast(`Demo: ${familyName} added for ${formatShortDate(date)}.`, "success");
         }
-
-        showToast(`Hvala! ${familyName} reserved for ${formatShortDate(date)}.`, "success");
         closeSlotFormModal();
       } catch (err) {
         console.error(err);
@@ -1415,34 +1258,29 @@
       }
     }
 
-    function copyTextFallback(text, successMsg) {
+    function copyText(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg, "info")).catch(() => {
-          showToast("Copy failed — copy directly from the address bar.", "error");
-        });
+        navigator.clipboard.writeText(text).then(() => showToast(msg, "info")).catch(() => showToast("Copy failed.", "error"));
         return;
       }
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
       document.execCommand("copy");
-      document.body.removeChild(textarea);
-      showToast(successMsg, "info");
+      document.body.removeChild(ta);
+      showToast(msg, "info");
     }
 
     function copyShareLink() {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("mode");
-      copyTextFallback(url.toString(), "Sign-up link copied for Facebook!");
+      copyText(getCleanBaseUrl(), "Facebook sign-up link copied!");
     }
 
-    function copyTvLink() {
-      const url = new URL(window.location.href);
-      url.searchParams.set("mode", "display");
-      copyTextFallback(url.toString(), "TV Display URL (?mode=display) copied!");
+    function copyTvLink(view) {
+      const file = view === "nights" ? "tv-nights.html" : "tv-calendar.html";
+      copyText(getCleanBaseUrl() + file, `AbleSign TV Link (${file}) copied!`);
     }
 
     // Boot
@@ -1452,8 +1290,13 @@
       setInterval(updateTvClock, 1000);
 
       const params = new URLSearchParams(window.location.search);
-      if (params.get("mode") === "display") {
-        enterTvMode();
+      const tvParam = params.get("tv");
+      const modeParam = params.get("mode");
+
+      if (tvParam === "calendar" || tvParam === "nights") {
+        enterTvMode(tvParam, true); // Kiosk-locked for AbleSign
+      } else if (modeParam === "display") {
+        enterTvMode("calendar", true);
       }
 
       fetchSheetData(false);
