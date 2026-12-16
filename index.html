@@ -8,7 +8,7 @@
   <!-- Facebook / Open Graph Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BHCC Ramazan 2027 — Iftar Sign-Up Calendar" />
-  <meta property="og:description" content="Reserve your family's Iftar slot for Ramazan 2027 at the Bosnia &amp; Herzegovina Culture Center of Rochester. Live schedule, Akšam/Jacija times, and open slots." />
+  <meta property="og:description" content="Reserve your family's Iftar slot for Ramazan 2027 at the Bosnia &amp; Herzegovina Culture Center of Rochester. Live schedule, Akšam/Jacija times, special events, and open slots." />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,13 +70,11 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(243, 210, 122, 0.08);
     }
 
-    /* Weighted 7-day grid for TV: Mon-Thu compact, Fri-Sun extra wide for 8 family names */
     .cal-grid-weighted {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 0.72fr)) repeat(3, minmax(0, 1.37fr));
     }
 
-    /* Equal 7-day grid for Public/FB calendar (no names displayed, cleaner spacing) */
     .cal-grid-even {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -205,6 +203,15 @@
         </div>
       </section>
 
+      <!-- Special Events & Guest Speakers Strip (Auto-displays whenever Col L has entries) -->
+      <section id="public-events-bar" class="hidden bg-emeraldCard/85 border border-sky-400/35 rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center gap-2 mb-2.5">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-sky-500/20 text-sky-300 text-xs font-bold">&#9733;</span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-200" data-i18n="specialEventsHeader">Posebni Događaji i Gosti / Special Events &amp; Guest Speakers</h2>
+        </div>
+        <div id="public-events-list" class="flex flex-wrap gap-2"></div>
+      </section>
+
       <!-- View Switcher & Notice -->
       <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="inline-flex p-1 rounded-xl bg-emeraldCard border border-gold/20 self-start">
@@ -233,7 +240,7 @@
           <div class="flex items-center gap-4 text-[11px] text-ivory/70 flex-wrap">
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> <span data-i18n="legendOpen">Open Iftar Night</span></span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span> <span data-i18n="legendFull">Full / Rezervisano</span></span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> <span data-i18n="legendSpecial">Special Event</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> <span data-i18n="legendSpecial">Special Event / Speaker</span></span>
           </div>
         </div>
 
@@ -253,7 +260,7 @@
         </div>
       </section>
 
-      <!-- Public Focus View: 12 Iftar Nights (No Family Names) -->
+      <!-- Public Focus View: Active Iftar Nights + Blocked Weekend Events -->
       <section id="view-focus" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
     </main>
 
@@ -290,7 +297,6 @@
 
       <!-- Live Vaktija + Stats + Clock -->
       <div class="flex items-center gap-2.5 xl:gap-4">
-        <!-- Prominent Akšam & Jacija Pill -->
         <div class="bg-emeraldCard/95 border border-gold/40 rounded-xl px-3.5 py-1.5 flex items-center gap-3.5">
           <div class="text-center">
             <div class="text-[9px] uppercase tracking-wider text-gold-light font-bold">Akšam / Iftar</div>
@@ -327,7 +333,7 @@
     <!-- TV Main Body -->
     <div class="flex-1 flex gap-4 pt-3 min-h-0">
       <div class="flex-1 min-w-0 flex flex-col min-h-0">
-        <!-- TV VIEW 1: Full 6-Week Calendar with Family Names & Prayer Times -->
+        <!-- TV VIEW 1: Full 6-Week Calendar with Family Names, Events & Prayer Times -->
         <div id="tv-grid-calendar" class="flex-1 flex flex-col min-h-0">
           <div class="cal-grid-weighted gap-1.5 mb-1.5 text-center text-[11px] xl:text-xs font-bold uppercase tracking-wider shrink-0">
             <div class="py-1 rounded-md bg-emeraldCard/60 text-ivory/70">Pon / Mon</div>
@@ -341,57 +347,63 @@
           <div id="tv-calendar-cells" class="cal-grid-weighted grid-rows-6 gap-1.5 flex-1 min-h-0"></div>
         </div>
 
-        <!-- TV VIEW 2: 12 Iftar Nights Zoomed Grid -->
+        <!-- TV VIEW 2: 12-Night Zoomed Grid (Family Names + Blocked Weekend Events) -->
         <div id="tv-grid-focus" class="hidden grid grid-cols-4 grid-rows-3 gap-3 flex-1 min-h-0"></div>
       </div>
 
-      <!-- Right Sidebar: QR Code + Next Iftar Spotlight + Contacts -->
-      <aside class="w-64 xl:w-72 shrink-0 bg-emeraldCard/95 gold-border-glow rounded-2xl p-3.5 xl:p-4 flex flex-col justify-between text-center">
+      <!-- Right Sidebar: QR Code + Next Iftar Spotlight + Upcoming Events + Contacts -->
+      <aside class="w-64 xl:w-72 shrink-0 bg-emeraldCard/95 gold-border-glow rounded-2xl p-3 xl:p-3.5 flex flex-col justify-between text-center overflow-hidden">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> Live BHCC Display
           </span>
-          <h2 class="font-display text-2xl font-bold text-gold-light leading-tight">Skenirajte za Prijavu</h2>
-          <p class="text-[11px] xl:text-xs text-ivory/75 mt-0.5">Scan to Reserve a Family Iftar Slot</p>
+          <h2 class="font-display text-xl xl:text-2xl font-bold text-gold-light leading-tight">Skenirajte za Prijavu</h2>
+          <p class="text-[11px] text-ivory/75">Scan to Reserve a Family Iftar Slot</p>
         </div>
 
-        <div class="my-2 bg-white p-2.5 rounded-2xl shadow-xl mx-auto inline-block">
-          <div id="tv-qrcode" class="w-36 h-36 xl:w-40 xl:h-40 flex items-center justify-center"></div>
+        <div class="my-1.5 bg-white p-2 rounded-2xl shadow-xl mx-auto inline-block">
+          <div id="tv-qrcode" class="w-32 h-32 xl:w-36 xl:h-36 flex items-center justify-center"></div>
         </div>
 
-        <div class="bg-emeraldElevated/80 rounded-xl p-2.5 border border-gold/25 text-left">
+        <!-- Next Iftar Hosts -->
+        <div class="bg-emeraldElevated/80 rounded-xl p-2 border border-gold/25 text-left">
           <div class="flex items-center justify-between gap-1 border-b border-gold/15 pb-1 mb-1">
             <span class="text-[10px] uppercase tracking-wider text-gold-light font-bold">Sljedeći Iftar</span>
             <span id="tv-next-iftar-meta" class="text-[10px] text-ivory font-semibold">Fri, Feb 12</span>
           </div>
-          <div id="tv-next-iftar-times" class="text-[10px] text-ivory/80 mb-1.5 flex items-center justify-between">
-            <span>Akšam: <strong class="text-gold-light">5:39 PM</strong></span>
-            <span>Jacija: <strong class="text-sky-300">6:59 PM</strong></span>
-          </div>
+          <div id="tv-next-iftar-times" class="text-[10px] text-ivory/80 mb-1 flex items-center justify-between"></div>
           <div id="tv-next-hosts" class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px] xl:text-[11px] text-ivory/90"></div>
         </div>
 
-        <div class="space-y-1.5 border-t border-gold/20 pt-2.5">
-          <div class="text-[10px] uppercase tracking-wider text-ivory/55 font-semibold">Kontakt za Izmjene / Contacts</div>
-          <div id="tv-contacts" class="space-y-1 text-xs text-ivory/90"></div>
-          <div id="tv-sync-status" class="text-[9px] text-ivory/40 pt-0.5"></div>
+        <!-- Upcoming Special Events & Speakers -->
+        <div id="tv-events-box" class="hidden bg-sky-950/50 rounded-xl p-2 border border-sky-400/30 text-left">
+          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold mb-1">&#9733; Najave / Special Events</div>
+          <div id="tv-events-list" class="space-y-1 text-[10px] xl:text-[11px] text-ivory/90"></div>
+        </div>
+
+        <!-- Contacts -->
+        <div class="space-y-1 border-t border-gold/20 pt-2">
+          <div class="text-[9px] uppercase tracking-wider text-ivory/55 font-semibold">Kontakt za Izmjene / Contacts</div>
+          <div id="tv-contacts" class="space-y-1 text-[11px] xl:text-xs text-ivory/90"></div>
+          <div id="tv-sync-status" class="text-[9px] text-ivory/40"></div>
         </div>
       </aside>
     </div>
   </div>
 
-  <!-- Day Details Modal (Public — Shows Availability Only, No Names) -->
+  <!-- Day Details Modal (Public — No Family Names) -->
   <div id="day-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-emeraldCard border border-gold/30 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-gold/20 flex items-start justify-between gap-3 bg-emeraldElevated/50">
-        <div>
+        <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 flex-wrap">
             <h3 id="modal-day-title" class="font-display text-2xl sm:text-3xl font-bold text-gold-light leading-none"></h3>
             <span id="modal-day-hijri" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold/15 text-gold-light border border-gold/30"></span>
           </div>
-          <div id="modal-day-times" class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-ivory/80 mt-2"></div>
+          <div id="modal-day-times" class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-ivory/80 mt-2"></div>
+          <div id="modal-day-event-banner" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/40 text-xs text-sky-100"></div>
         </div>
-        <button onclick="closeDayModal()" class="p-2 rounded-xl bg-emeraldDeep/60 hover:bg-emeraldDeep text-ivory/70 hover:text-ivory transition">
+        <button onclick="closeDayModal()" class="p-2 rounded-xl bg-emeraldDeep/60 hover:bg-emeraldDeep text-ivory/70 hover:text-ivory transition shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -455,7 +467,7 @@
     </div>
   </div>
 
-  <!-- Friendly Confirmation / Submitted-for-Approval Modal -->
+  <!-- Confirmation / Submitted-for-Approval Modal -->
   <div id="result-modal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="result-modal-card" class="bg-emeraldCard border border-gold/40 rounded-2xl max-w-md w-full p-6 shadow-2xl text-center">
       <div id="result-icon" class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center"></div>
@@ -472,6 +484,7 @@
     // 1. CONFIGURATION
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoIyh0gevV4enIEAoUgg-Gm-XeveK7DvwfhmL_sFTytVzVLXFEIFXLNU0JAJBZbTTu/exec";
+    const TV_VIEW_KEY = "bhcc2027tv";
 
     const TV_POLL_MS = 30000;
     const APP_POLL_MS = 60000;
@@ -549,9 +562,10 @@
         refresh: "Refresh",
         openDays: "Slobodni Dani / Open Days", openSlots: "Slobodna Mjesta / Open Slots",
         vaktijaLabel: "Vaktija / Prayer Times", contacts: "Kontakt / Contacts",
+        specialEventsHeader: "Posebni Događaji i Gosti / Special Events & Guest Speakers",
         iftarNightsView: "Iftar Nights", fullCalendarView: "Full Calendar",
         lockNotice: "For privacy, family names are displayed only inside BHCC. Tap any open night to reserve a slot.",
-        legendOpen: "Open Iftar Night", legendFull: "Full / Rezervisano", legendSpecial: "Special Event",
+        legendOpen: "Open Iftar Night", legendFull: "Full / Rezervisano", legendSpecial: "Special Event / Speaker",
         mon: "Pon / Mon", tue: "Uto / Tue", wed: "Sri / Wed", thu: "Čet / Thu",
         fri: "Pet / Fri", sat: "Sub / Sat", sun: "Ned / Sun",
         copyLink: "Copy Sign-Up Link",
@@ -560,14 +574,16 @@
         noteLabel: "Napomena / Optional Note", privateNote: "(Private — Board Only)",
         signUpBtn: "+ Prijavi se / Sign Up", reservedLabel: "Rezervisano / Reserved",
         pendingLabel: "Na čekanju / Pending", fullBadge: "Popunjeno / Full", openBadge: "Slobodno / Open",
+        bhccEventBadge: "BHCC Event / Događaj",
       },
       bs: {
         refresh: "Osvježi",
         openDays: "Slobodni Dani", openSlots: "Slobodna Mjesta",
         vaktijaLabel: "Vaktija", contacts: "Kontakt",
+        specialEventsHeader: "Posebni Događaji i Gosti",
         iftarNightsView: "Iftarske Noći", fullCalendarView: "Cijeli Kalendar",
         lockNotice: "Radi privatnosti, imena familija se prikazuju samo u BHCC-u. Kliknite na slobodnu noć za prijavu.",
-        legendOpen: "Slobodna Noć", legendFull: "Popunjeno / Rezervisano", legendSpecial: "Poseban Događaj",
+        legendOpen: "Slobodna Noć", legendFull: "Popunjeno / Rezervisano", legendSpecial: "Poseban Događaj / Gost",
         mon: "Ponedjeljak", tue: "Utorak", wed: "Srijeda", thu: "Četvrtak",
         fri: "Petak", sat: "Subota", sun: "Nedjelja",
         copyLink: "Kopiraj Link za Prijavu",
@@ -576,14 +592,16 @@
         noteLabel: "Napomena (Opcionalno)", privateNote: "(Privatno — Samo za Odbor)",
         signUpBtn: "+ Prijavi se", reservedLabel: "Rezervisano",
         pendingLabel: "Na čekanju", fullBadge: "Popunjeno", openBadge: "Slobodno",
+        bhccEventBadge: "BHCC Događaj",
       },
       en: {
         refresh: "Refresh",
         openDays: "Open Iftar Days", openSlots: "Remaining Slots",
         vaktijaLabel: "Prayer Times", contacts: "Board Contacts",
+        specialEventsHeader: "Special Events & Guest Speakers",
         iftarNightsView: "Iftar Nights", fullCalendarView: "Full Calendar",
         lockNotice: "For privacy, family names are shown only on the BHCC display. Click any open night to sign up.",
-        legendOpen: "Open Iftar Night", legendFull: "Full / Reserved", legendSpecial: "Special Event",
+        legendOpen: "Open Iftar Night", legendFull: "Full / Reserved", legendSpecial: "Special Event / Speaker",
         mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday",
         fri: "Friday", sat: "Saturday", sun: "Sunday",
         copyLink: "Copy Sign-Up Link",
@@ -592,6 +610,7 @@
         noteLabel: "Optional Note", privateNote: "(Private — Board Only)",
         signUpBtn: "+ Sign Up", reservedLabel: "Reserved",
         pendingLabel: "Pending Approval", fullBadge: "Full", openBadge: "Open",
+        bhccEventBadge: "BHCC Special Event",
       },
     };
 
@@ -612,6 +631,11 @@
       return new Date(y, m - 1, d);
     }
 
+    function isWeekendDay(iso) {
+      const dow = parseIsoDate(iso).getDay();
+      return dow === 5 || dow === 6 || dow === 0; // Fri, Sat, Sun
+    }
+
     function formatDisplayDate(iso) {
       const dt = parseIsoDate(iso);
       const dayIdx = dt.getDay();
@@ -629,6 +653,16 @@
 
     function stripAmPm(timeStr) {
       return String(timeStr || "").replace(/\s*(AM|PM)$/i, "");
+    }
+
+    function parseEventText(text) {
+      const raw = String(text || "").trim();
+      if (!raw) return null;
+      const parts = raw.split("|").map((p) => p.trim()).filter(Boolean);
+      return {
+        title: parts[0] || raw,
+        subtitle: parts.slice(1).join(" • "),
+      };
     }
 
     function getSortedDays(season) {
@@ -714,7 +748,7 @@
       document.getElementById("result-modal").classList.add("hidden");
     }
 
-    // TV-only helper: renders real family names
+    // TV-only helper: displays real member family names
     function formatTvSlotChip(i, s, sizeClass) {
       if (isSlotTaken(s)) {
         if (s.pending) {
@@ -738,8 +772,9 @@
       }
 
       try {
-        const qs = appState.tvMode && appState.tvKey
-          ? `?view=tv&key=${encodeURIComponent(appState.tvKey)}&t=${Date.now()}`
+        const activeKey = appState.tvKey || TV_VIEW_KEY;
+        const qs = appState.tvMode
+          ? `?view=tv&key=${encodeURIComponent(activeKey)}&t=${Date.now()}`
           : `?t=${Date.now()}`;
 
         const res = await fetch(`${APPS_SCRIPT_URL}${qs}`, { cache: "no-store" });
@@ -780,6 +815,18 @@
       const season = appState.season;
       const allDays = getSortedDays(season);
       const iftarDays = allDays.filter((d) => d.isIftar);
+
+      // Highlighted nights for Focus & TV-Nights: all open Iftar days + any blocked Fri/Sat/Sun big events during Ramazan
+      const focusNights = allDays.filter((d) => {
+        if (d.isIftar) return true;
+        if (!d.specialEvent) return false;
+        const isRamazanDay = /ramazan/i.test(d.hijri || "");
+        const isBigEvent = /iftar|27|kadr|lejlet|omladin/i.test(d.specialEvent);
+        return (isRamazanDay && isWeekendDay(d.date)) || isBigEvent;
+      });
+
+      // All days with a Special Event or Guest Speaker note in Col L
+      const specialEvents = allDays.filter((d) => d.specialEvent && d.specialEvent.trim() !== "");
 
       let totalSlots = 0, filledSlots = 0, openDaysCount = 0;
       iftarDays.forEach((d) => {
@@ -822,7 +869,7 @@
           </div>`)
         .join("");
 
-      document.getElementById("tab-focus").innerHTML = `<span>${t("iftarNightsView")} (${iftarDays.length})</span>`;
+      document.getElementById("tab-focus").innerHTML = `<span>${t("iftarNightsView")} (${focusNights.length})</span>`;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (key && key !== "iftarNightsView") el.textContent = t(key);
@@ -835,13 +882,38 @@
         document.getElementById("tv-sync-status").textContent = syncLabel;
       }
 
+      renderPublicEventsStrip(specialEvents);
       renderPublicCalendarView(allDays);
-      renderPublicFocusView(iftarDays);
-      renderTvView(season, allDays, iftarDays, openDaysCount, remainingSlots, totalSlots, nextIftar, vaktijaDay, !!todayEntry);
+      renderPublicFocusView(focusNights);
+      renderTvView(season, allDays, iftarDays, focusNights, specialEvents, openDaysCount, remainingSlots, totalSlots, nextIftar, vaktijaDay, !!todayEntry);
 
       if (appState.selectedDayDate && !document.getElementById("day-modal").classList.contains("hidden")) {
         renderDayModal(appState.selectedDayDate);
       }
+    }
+
+    function renderPublicEventsStrip(specialEvents) {
+      const bar = document.getElementById("public-events-bar");
+      const list = document.getElementById("public-events-list");
+      if (!specialEvents.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      list.innerHTML = specialEvents
+        .map((day) => {
+          const ev = parseEventText(day.specialEvent);
+          const clickable = day.isIftar ? `onclick="openDayModal('${day.date}')"` : "";
+          return `
+            <div ${clickable} class="${day.isIftar ? "cursor-pointer hover:border-gold/60" : ""} flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emeraldDeep/80 border border-sky-400/30 text-xs transition">
+              <span class="font-extrabold text-gold-light shrink-0">${formatShortDate(day.date)}</span>
+              <span class="text-ivory/30">&bull;</span>
+              <span class="font-bold text-ivory">${escapeHtml(ev.title)}</span>
+              ${ev.subtitle ? `<span class="text-sky-200/85">(${escapeHtml(ev.subtitle)})</span>` : ""}
+              ${day.isIftar ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Iftar Open</span>` : ""}
+            </div>`;
+        })
+        .join("");
     }
 
     // PUBLIC CALENDAR (NO FAMILY NAMES — PRIVACY SAFE FOR FACEBOOK)
@@ -855,7 +927,7 @@
 
       let html = "";
       for (let b = 0; b < leadingBlanks; b++) {
-        html += `<div class="rounded-xl bg-emeraldDeep/25 border border-ivory/5 min-h-[146px]"></div>`;
+        html += `<div class="rounded-xl bg-emeraldDeep/25 border border-ivory/5 min-h-[154px]"></div>`;
       }
 
       allDays.forEach((day) => {
@@ -863,11 +935,10 @@
         const cap = day.capacity || 8;
         const filled = countFilledSlots(day);
         const openCount = cap - filled;
-        const pct = Math.round((filled / cap) * 100);
         const isFull = filled >= cap;
         const isToday = day.date === todayIso;
+        const ev = parseEventText(day.specialEvent);
 
-        // Visual 8-dot availability bar (no names)
         let dotsHtml = "";
         if (day.isIftar) {
           for (let i = 1; i <= cap; i++) {
@@ -885,8 +956,12 @@
 
         let bodyHtml = "";
         if (day.isIftar) {
+          const eventRibbon = ev
+            ? `<div class="px-2 py-1 rounded-md bg-sky-500/20 border border-sky-400/40 text-[10px] font-bold text-sky-200 leading-tight truncate" title="${escapeHtml(day.specialEvent)}">&#9733; ${escapeHtml(ev.title)}${ev.subtitle ? " — " + escapeHtml(ev.subtitle) : ""}</div>`
+            : "";
           bodyHtml = `
-            <div class="mt-2.5 space-y-2">
+            <div class="mt-2 space-y-1.5">
+              ${eventRibbon}
               <div class="px-2 py-1.5 rounded-lg text-center text-xs font-extrabold ${
                 isFull
                   ? "bg-gold/15 border border-gold/35 text-gold-light"
@@ -900,11 +975,12 @@
                 <span class="text-gold-light">${isFull ? "Full" : "+ Sign Up"}</span>
               </div>
             </div>`;
-        } else if (day.specialEvent) {
+        } else if (ev) {
           bodyHtml = `
             <div class="my-auto py-2">
-              <div class="px-2 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/35 text-[11px] font-bold text-sky-200 text-center leading-snug">
-                ${escapeHtml(day.specialEvent)}
+              <div class="px-2 py-2 rounded-lg bg-sky-500/20 border border-sky-400/45 text-center space-y-0.5">
+                <div class="text-[11px] font-extrabold text-sky-100 leading-snug">&#9733; ${escapeHtml(ev.title)}</div>
+                ${ev.subtitle ? `<div class="text-[10px] text-sky-200/85 leading-tight">${escapeHtml(ev.subtitle)}</div>` : ""}
               </div>
             </div>`;
         } else {
@@ -913,15 +989,15 @@
 
         const cardClass = day.isIftar
           ? "bg-emeraldCard hover:bg-emeraldElevated border-gold/45 cursor-pointer shadow-md hover:-translate-y-0.5"
-          : day.specialEvent
-          ? "bg-emerald-950/60 border-sky-400/40"
+          : ev
+          ? "bg-sky-950/55 border-sky-400/50 shadow-sm"
           : "bg-emeraldDeep/50 border-ivory/10 opacity-80";
 
         html += `
-          <div ${day.isIftar ? `onclick="openDayModal('${day.date}')"` : ""} class="rounded-xl border p-2.5 min-h-[154px] flex flex-col justify-between transition ${cardClass} ${isToday ? "ring-2 ring-gold-light" : ""}">
+          <div ${day.isIftar ? `onclick="openDayModal('${day.date}')"` : ""} class="rounded-xl border p-2.5 min-h-[158px] flex flex-col justify-between transition ${cardClass} ${isToday ? "ring-2 ring-gold-light" : ""}">
             <div>
               <div class="flex items-start justify-between gap-1">
-                <span class="text-xs font-extrabold ${day.isIftar ? "text-ivory" : "text-ivory/80"}">${MONTH_SHORT[dt.getMonth()]} ${dt.getDate()}</span>
+                <span class="text-xs font-extrabold ${day.isIftar || ev ? "text-ivory" : "text-ivory/80"}">${MONTH_SHORT[dt.getMonth()]} ${dt.getDate()}</span>
                 <span class="text-[10px] font-semibold text-gold/90">${escapeHtml(day.hijri)}</span>
               </div>
               <div class="mt-1.5 flex items-center justify-between text-[10px] bg-emeraldDeep/65 rounded-md px-1.5 py-1 border border-ivory/5">
@@ -935,15 +1011,55 @@
       grid.innerHTML = html;
     }
 
-    // PUBLIC FOCUS VIEW: 12 IFTAR NIGHTS (NO FAMILY NAMES — PRIVACY SAFE FOR FACEBOOK)
-    function renderPublicFocusView(iftarDays) {
+    // PUBLIC FOCUS VIEW: ACTIVE IFTAR NIGHTS + BLOCKED BIG EVENTS (NO FAMILY NAMES)
+    function renderPublicFocusView(focusNights) {
       const container = document.getElementById("view-focus");
-      if (!iftarDays.length) {
+      if (!focusNights.length) {
         container.innerHTML = `<div class="col-span-full text-center py-12 text-ivory/60">No Iftar days configured yet.</div>`;
         return;
       }
 
-      container.innerHTML = iftarDays.map((day) => {
+      container.innerHTML = focusNights.map((day) => {
+        const ev = parseEventText(day.specialEvent);
+
+        // Blocked whole-day special event card (e.g., 27. Noć, Omladinski Iftar)
+        if (!day.isIftar && ev) {
+          return `
+            <div class="bg-sky-950/60 border border-sky-400/50 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-lg">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-gold-light">${escapeHtml(day.hijri)}</div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-ivory mt-0.5">${formatDisplayDate(day.date)}</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 bg-sky-500/20 text-sky-200 border border-sky-400/40">
+                    ${t("bhccEventBadge")}
+                  </span>
+                </div>
+
+                <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-emeraldDeep/75 rounded-lg px-2.5 py-1.5 border border-gold/20 flex items-center justify-between">
+                    <span class="text-ivory/65">Akšam / Iftar</span>
+                    <strong class="text-gold-light">${escapeHtml(day.maghrib)}</strong>
+                  </div>
+                  <div class="bg-emeraldDeep/75 rounded-lg px-2.5 py-1.5 border border-sky-400/20 flex items-center justify-between">
+                    <span class="text-ivory/65">Jacija / Isha</span>
+                    <strong class="text-sky-300">${escapeHtml(day.isha)}</strong>
+                  </div>
+                </div>
+
+                <div class="mt-4 p-4 rounded-xl bg-sky-500/15 border border-sky-400/35 text-center space-y-1">
+                  <div class="text-base sm:text-lg font-extrabold text-sky-100">&#9733; ${escapeHtml(ev.title)}</div>
+                  ${ev.subtitle ? `<div class="text-xs text-sky-200/90">${escapeHtml(ev.subtitle)}</div>` : ""}
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-sky-400/20 text-xs text-sky-200/75 text-center font-semibold">
+                Special BHCC Event &bull; No Family Sign-Up Required
+              </div>
+            </div>`;
+        }
+
         const cap = day.capacity || 8;
         const filled = countFilledSlots(day);
         const openCount = cap - filled;
@@ -979,7 +1095,15 @@
                 }">${isFull ? t("fullBadge") : `${openCount} ${t("openBadge")}`}</span>
               </div>
 
-              <!-- Akšam & Jacija Bar -->
+              ${
+                ev
+                  ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/40 text-xs text-sky-100">
+                      <span class="font-extrabold text-sky-200">&#9733; ${escapeHtml(ev.title)}</span>
+                      ${ev.subtitle ? `<span class="text-sky-200/85"> &bull; ${escapeHtml(ev.subtitle)}</span>` : ""}
+                    </div>`
+                  : ""
+              }
+
               <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs">
                 <div class="bg-emeraldDeep/75 rounded-lg px-2.5 py-1.5 border border-gold/20 flex items-center justify-between">
                   <span class="text-ivory/65">Akšam / Iftar</span>
@@ -1014,11 +1138,11 @@
       }).join("");
     }
 
-    // CENTER 55" TV VIEW (SHOWS MEMBER FAMILY NAMES + AKŠAM & JACIJA)
-    function renderTvView(season, allDays, iftarDays, openDaysCount, remainingSlots, totalSlots, nextIftar, vaktijaDay, isTodayVaktija) {
+    // CENTER 55" TV VIEW (SHOWS MEMBER FAMILY NAMES + EVENTS + AKŠAM & JACIJA)
+    function renderTvView(season, allDays, iftarDays, focusNights, specialEvents, openDaysCount, remainingSlots, totalSlots, nextIftar, vaktijaDay, isTodayVaktija) {
       const isNightsView = appState.tvLayout === "nights";
       document.getElementById("tv-title").textContent = isNightsView
-        ? `${season.title} — Iftarske Noći (12 Nights)`
+        ? `${season.title} — Iftarske Noći`
         : `${season.title} — Kalendar Iftara`;
       document.getElementById("tv-subtitle").textContent = season.subtitle;
       document.getElementById("tv-open-days").textContent = `${openDaysCount} / ${iftarDays.length}`;
@@ -1044,20 +1168,38 @@
         document.getElementById("tv-next-hosts").innerHTML = nextHtml;
       }
 
+      // Upcoming Special Events box in TV sidebar
+      const tvEventsBox = document.getElementById("tv-events-box");
+      const tvEventsList = document.getElementById("tv-events-list");
+      const todayIso = getLocalIsoDate();
+      const upcomingEvents = specialEvents.filter((d) => d.date >= todayIso);
+      const eventsToShow = (upcomingEvents.length ? upcomingEvents : specialEvents).slice(0, 4);
+
+      if (eventsToShow.length) {
+        tvEventsBox.classList.remove("hidden");
+        tvEventsList.innerHTML = eventsToShow
+          .map((d) => {
+            const ev = parseEventText(d.specialEvent);
+            return `<div class="truncate"><span class="text-gold-light font-bold">${MONTH_SHORT[parseIsoDate(d.date).getMonth()]} ${parseIsoDate(d.date).getDate()}:</span> <span class="text-ivory font-semibold">${escapeHtml(ev.title)}</span></div>`;
+          })
+          .join("");
+      } else {
+        tvEventsBox.classList.add("hidden");
+      }
+
       document.getElementById("tv-contacts").innerHTML = (season.contacts || [])
         .map((c) => `
-          <div class="flex items-center justify-between gap-2 bg-emeraldDeep/65 px-2.5 py-1.5 rounded-lg border border-ivory/10">
+          <div class="flex items-center justify-between gap-2 bg-emeraldDeep/65 px-2.5 py-1 rounded-lg border border-ivory/10">
             <span class="font-semibold text-ivory truncate">${escapeHtml(c.name)}</span>
             <span class="text-gold-light font-bold shrink-0">${escapeHtml(c.phone)}</span>
           </div>`)
         .join("");
 
-      // TV VIEW 1: Full 6-Week Calendar with Family Names & Akšam/Jacija
+      // TV VIEW 1: Full 6-Week Calendar with Family Names, Speakers/Events & Akšam/Jacija
       const tvCal = document.getElementById("tv-calendar-cells");
       if (allDays.length) {
         const firstDate = parseIsoDate(allDays[0].date);
         const leadingBlanks = firstDate.getDay() === 0 ? 6 : firstDate.getDay() - 1;
-        const todayIso = getLocalIsoDate();
 
         let calHtml = "";
         for (let b = 0; b < leadingBlanks; b++) {
@@ -1071,6 +1213,7 @@
           const pct = Math.round((filled / cap) * 100);
           const isFull = filled >= cap;
           const isToday = day.date === todayIso;
+          const ev = parseEventText(day.specialEvent);
 
           let innerBody = "";
           if (day.isIftar) {
@@ -1078,24 +1221,29 @@
             for (let i = 1; i <= cap; i++) {
               slotsHtml += formatTvSlotChip(i, day.slots?.[String(i)], "text-[10px] xl:text-[11px] leading-tight");
             }
+            const evRibbon = ev
+              ? `<div class="truncate px-1 py-0.5 mt-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-[9px] xl:text-[10px] font-bold text-sky-200 leading-none shrink-0">&#9733; ${escapeHtml(ev.title)}</div>`
+              : "";
             innerBody = `
               <div class="flex items-center justify-between text-[9px] xl:text-[10px] text-ivory/80 bg-emeraldDeep/60 rounded px-1.5 py-0.5 mt-0.5 shrink-0">
                 <span class="text-gold-light font-semibold">Akš ${escapeHtml(stripAmPm(day.maghrib))}</span>
                 <span class="text-sky-300 font-semibold">Jac ${escapeHtml(stripAmPm(day.isha))}</span>
               </div>
-              <div class="grid grid-cols-2 gap-x-1.5 gap-y-0.5 flex-1 content-start overflow-hidden my-1">${slotsHtml}</div>
+              ${evRibbon}
+              <div class="grid grid-cols-2 gap-x-1.5 gap-y-0.5 flex-1 content-start overflow-hidden my-0.5">${slotsHtml}</div>
               <div class="w-full h-1 rounded-full bg-emeraldDeep overflow-hidden shrink-0">
                 <div class="h-full ${isFull ? "bg-gold" : "bg-emerald-400"}" style="width: ${pct}%"></div>
               </div>`;
-          } else if (day.specialEvent) {
+          } else if (ev) {
             innerBody = `
-              <div class="text-[9px] xl:text-[10px] text-ivory/75 flex items-center justify-between mt-1">
+              <div class="text-[9px] xl:text-[10px] text-ivory/80 flex items-center justify-between mt-0.5">
                 <span class="text-gold-light">A: ${escapeHtml(stripAmPm(day.maghrib))}</span>
                 <span class="text-sky-300">J: ${escapeHtml(stripAmPm(day.isha))}</span>
               </div>
               <div class="my-auto text-center px-1">
-                <div class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-400/35 text-[10px] xl:text-[11px] font-bold text-sky-200 leading-tight">
-                  ${escapeHtml(day.specialEvent)}
+                <div class="px-1.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/45 space-y-0.5">
+                  <div class="text-[10px] xl:text-[11px] font-extrabold text-sky-100 leading-tight">&#9733; ${escapeHtml(ev.title)}</div>
+                  ${ev.subtitle ? `<div class="text-[9px] text-sky-200/85 leading-tight truncate">${escapeHtml(ev.subtitle)}</div>` : ""}
                 </div>
               </div>`;
           } else {
@@ -1111,8 +1259,8 @@
             <div class="rounded-lg border p-1.5 xl:p-2 flex flex-col justify-between overflow-hidden ${
               day.isIftar
                 ? "bg-emeraldCard/95 border-gold/45 shadow-sm"
-                : day.specialEvent
-                ? "bg-emerald-950/75 border-sky-400/40"
+                : ev
+                ? "bg-sky-950/70 border-sky-400/50"
                 : "bg-emeraldDeep/45 border-ivory/10 opacity-75"
             } ${isToday ? "ring-2 ring-gold-light" : ""}">
               <div class="flex items-center justify-between gap-1 shrink-0 border-b ${day.isIftar ? "border-gold/20 pb-0.5" : "border-ivory/5 pb-0.5"}">
@@ -1134,9 +1282,32 @@
         tvCal.innerHTML = calHtml;
       }
 
-      // TV VIEW 2: 12 Iftar Nights Zoomed Grid with Family Names & Akšam/Jacija
+      // TV VIEW 2: 12-Night Zoomed Grid (Family Names + Blocked Weekend Events)
       const tvFocus = document.getElementById("tv-grid-focus");
-      tvFocus.innerHTML = iftarDays.slice(0, 12).map((day) => {
+      tvFocus.innerHTML = focusNights.slice(0, 12).map((day) => {
+        const ev = parseEventText(day.specialEvent);
+
+        if (!day.isIftar && ev) {
+          return `
+            <div class="bg-sky-950/75 border border-sky-400/55 rounded-xl p-3 flex flex-col justify-between overflow-hidden shadow-lg">
+              <div class="border-b border-sky-400/25 pb-1.5 shrink-0">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="text-base xl:text-lg font-extrabold text-ivory leading-none">${formatShortDate(day.date)} <span class="text-xs font-semibold text-gold-light ml-1">${escapeHtml(day.hijri)}</span></div>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] xl:text-xs font-extrabold bg-sky-500/25 text-sky-200">EVENT</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between text-[11px] xl:text-xs font-semibold">
+                  <span class="text-gold-light">Akšam: ${escapeHtml(day.maghrib)}</span>
+                  <span class="text-sky-300">Jacija: ${escapeHtml(day.isha)}</span>
+                </div>
+              </div>
+              <div class="my-auto text-center px-2 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35">
+                <div class="text-sm xl:text-base font-extrabold text-sky-100 leading-snug">&#9733; ${escapeHtml(ev.title)}</div>
+                ${ev.subtitle ? `<div class="text-xs text-sky-200/90 mt-1">${escapeHtml(ev.subtitle)}</div>` : ""}
+              </div>
+              <div class="text-[10px] text-center text-sky-200/70 font-semibold uppercase tracking-wider shrink-0">BHCC Special Event</div>
+            </div>`;
+        }
+
         const cap = day.capacity || 8;
         const filled = countFilledSlots(day);
         const pct = Math.round((filled / cap) * 100);
@@ -1160,6 +1331,11 @@
                 <span class="text-gold-light">Akšam: ${escapeHtml(day.maghrib)}</span>
                 <span class="text-sky-300">Jacija: ${escapeHtml(day.isha)}</span>
               </div>
+              ${
+                ev
+                  ? `<div class="mt-1 truncate px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-[10px] xl:text-[11px] font-bold text-sky-200">&#9733; ${escapeHtml(ev.title)}${ev.subtitle ? " — " + escapeHtml(ev.subtitle) : ""}</div>`
+                  : ""
+              }
             </div>
             <div class="grid grid-cols-2 gap-x-2.5 gap-y-1 flex-1 content-start overflow-hidden">${slotsHtml}</div>
             <div class="w-full h-1.5 rounded-full bg-emeraldDeep mt-1.5 overflow-hidden shrink-0">
@@ -1179,6 +1355,15 @@
       document.getElementById("modal-day-times").innerHTML = `
         <span class="px-2.5 py-1 rounded-lg bg-emeraldDeep/80 border border-gold/25">Akšam / Iftar: <strong class="text-gold-light">${escapeHtml(day.maghrib)}</strong></span>
         <span class="px-2.5 py-1 rounded-lg bg-emeraldDeep/80 border border-sky-400/25">Jacija / Isha: <strong class="text-sky-300">${escapeHtml(day.isha)}</strong></span>`;
+
+      const evBanner = document.getElementById("modal-day-event-banner");
+      const ev = parseEventText(day.specialEvent);
+      if (ev) {
+        evBanner.classList.remove("hidden");
+        evBanner.innerHTML = `<strong class="text-sky-200">&#9733; ${escapeHtml(ev.title)}</strong>${ev.subtitle ? `<span class="text-ivory/85"> &bull; ${escapeHtml(ev.subtitle)}</span>` : ""}`;
+      } else {
+        evBanner.classList.add("hidden");
+      }
 
       const container = document.getElementById("modal-slots-container");
       const cap = day.capacity || 8;
@@ -1242,9 +1427,9 @@
       qrContainer.innerHTML = "";
       try {
         new QRCode(qrContainer, {
-          text: getCleanBaseUrl(), // Clean public URL (no TV key)
-          width: 148,
-          height: 148,
+          text: getCleanBaseUrl(),
+          width: 132,
+          height: 132,
           colorDark: "#061412",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.M,
@@ -1255,10 +1440,10 @@
       }
     }
 
-    function enterTvMode(layout = "calendar", tvKey = "") {
+    function enterTvMode(layout = "calendar", tvKey = TV_VIEW_KEY) {
       appState.tvMode = true;
       appState.tvLayout = layout === "nights" ? "nights" : "calendar";
-      appState.tvKey = tvKey;
+      appState.tvKey = tvKey || TV_VIEW_KEY;
 
       document.body.classList.add("tv-mode");
       document.getElementById("app-view").classList.add("hidden");
@@ -1425,10 +1610,13 @@
 
       const params = new URLSearchParams(window.location.search);
       const tvParam = params.get("tv");
-      const keyParam = params.get("key") || "";
+      const modeParam = params.get("mode");
+      const keyParam = params.get("key") || TV_VIEW_KEY;
 
       if (tvParam === "calendar" || tvParam === "nights") {
         enterTvMode(tvParam, keyParam);
+      } else if (modeParam === "display") {
+        enterTvMode("calendar", keyParam);
       }
 
       fetchSheetData(false);
