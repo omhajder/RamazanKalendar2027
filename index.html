@@ -162,7 +162,7 @@
     </header>
 
     <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
-      <!-- KPI Strip with Akšam/Iftar & Jacija/Isha -->
+      <!-- KPI Strip -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-[11px] uppercase tracking-wider text-ivory/60 font-semibold" data-i18n="openDays">Slobodni Dani / Open Days</span>
@@ -203,7 +203,7 @@
         </div>
       </section>
 
-      <!-- Special Events & Guest Speakers Strip (Auto-displays whenever Col L has entries) -->
+      <!-- Special Events & Guest Speakers Strip -->
       <section id="public-events-bar" class="hidden bg-emeraldCard/85 border border-sky-400/35 rounded-2xl p-3.5 sm:p-4">
         <div class="flex items-center gap-2 mb-2.5">
           <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-sky-500/20 text-sky-300 text-xs font-bold">&#9733;</span>
@@ -233,7 +233,7 @@
         </div>
       </section>
 
-      <!-- Public Full Calendar View (No Family Names) -->
+      <!-- Public Full Calendar View -->
       <section id="view-calendar" class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 px-1">
           <h2 id="calendar-month-label" class="font-display text-2xl text-gold-light">Februar / Mart 2027</h2>
@@ -260,7 +260,7 @@
         </div>
       </section>
 
-      <!-- Public Focus View: Active Iftar Nights + Blocked Weekend Events -->
+      <!-- Public Focus View -->
       <section id="view-focus" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
     </main>
 
@@ -277,11 +277,11 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!--          55" 16:9 CENTER TV / ABLESIGN DISPLAY (SHOWS FAMILY NAMES)   -->
+  <!--          55" 16:9 CENTER TV / ABLESIGN DISPLAY (REQUIRES URL KEY)     -->
   <!-- ===================================================================== -->
   <div id="tv-view" class="hidden fixed inset-0 z-50 islamic-pattern h-screen w-screen flex flex-col p-4 xl:p-5 overflow-hidden select-none">
 
-    <!-- TV Top Bar with Dedicated Akšam & Jacija Times -->
+    <!-- TV Top Bar -->
     <div class="flex items-center justify-between gap-3 pb-3 border-b border-gold/25 shrink-0">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold/30 to-emeraldElevated border border-gold/50 flex items-center justify-center shadow-lg shrink-0">
@@ -295,7 +295,6 @@
         </div>
       </div>
 
-      <!-- Live Vaktija + Stats + Clock -->
       <div class="flex items-center gap-2.5 xl:gap-4">
         <div class="bg-emeraldCard/95 border border-gold/40 rounded-xl px-3.5 py-1.5 flex items-center gap-3.5">
           <div class="text-center">
@@ -333,7 +332,7 @@
     <!-- TV Main Body -->
     <div class="flex-1 flex gap-4 pt-3 min-h-0">
       <div class="flex-1 min-w-0 flex flex-col min-h-0">
-        <!-- TV VIEW 1: Full 6-Week Calendar with Family Names, Events & Prayer Times -->
+        <!-- TV VIEW 1: Full 6-Week Calendar -->
         <div id="tv-grid-calendar" class="flex-1 flex flex-col min-h-0">
           <div class="cal-grid-weighted gap-1.5 mb-1.5 text-center text-[11px] xl:text-xs font-bold uppercase tracking-wider shrink-0">
             <div class="py-1 rounded-md bg-emeraldCard/60 text-ivory/70">Pon / Mon</div>
@@ -347,11 +346,11 @@
           <div id="tv-calendar-cells" class="cal-grid-weighted grid-rows-6 gap-1.5 flex-1 min-h-0"></div>
         </div>
 
-        <!-- TV VIEW 2: 12-Night Zoomed Grid (Family Names + Blocked Weekend Events) -->
+        <!-- TV VIEW 2: 12-Night Zoomed Grid -->
         <div id="tv-grid-focus" class="hidden grid grid-cols-4 grid-rows-3 gap-3 flex-1 min-h-0"></div>
       </div>
 
-      <!-- Right Sidebar: QR Code + Next Iftar Spotlight + Upcoming Events + Contacts -->
+      <!-- Right Sidebar -->
       <aside class="w-64 xl:w-72 shrink-0 bg-emeraldCard/95 gold-border-glow rounded-2xl p-3 xl:p-3.5 flex flex-col justify-between text-center overflow-hidden">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5">
@@ -365,7 +364,6 @@
           <div id="tv-qrcode" class="w-32 h-32 xl:w-36 xl:h-36 flex items-center justify-center"></div>
         </div>
 
-        <!-- Next Iftar Hosts -->
         <div class="bg-emeraldElevated/80 rounded-xl p-2 border border-gold/25 text-left">
           <div class="flex items-center justify-between gap-1 border-b border-gold/15 pb-1 mb-1">
             <span class="text-[10px] uppercase tracking-wider text-gold-light font-bold">Sljedeći Iftar</span>
@@ -375,13 +373,11 @@
           <div id="tv-next-hosts" class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px] xl:text-[11px] text-ivory/90"></div>
         </div>
 
-        <!-- Upcoming Special Events & Speakers -->
         <div id="tv-events-box" class="hidden bg-sky-950/50 rounded-xl p-2 border border-sky-400/30 text-left">
           <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold mb-1">&#9733; Najave / Special Events</div>
           <div id="tv-events-list" class="space-y-1 text-[10px] xl:text-[11px] text-ivory/90"></div>
         </div>
 
-        <!-- Contacts -->
         <div class="space-y-1 border-t border-gold/20 pt-2">
           <div class="text-[9px] uppercase tracking-wider text-ivory/55 font-semibold">Kontakt za Izmjene / Contacts</div>
           <div id="tv-contacts" class="space-y-1 text-[11px] xl:text-xs text-ivory/90"></div>
@@ -391,7 +387,7 @@
     </div>
   </div>
 
-  <!-- Day Details Modal (Public — No Family Names) -->
+  <!-- Day Details Modal -->
   <div id="day-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-emeraldCard border border-gold/30 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-gold/20 flex items-start justify-between gap-3 bg-emeraldElevated/50">
@@ -420,15 +416,15 @@
 
   <!-- Claim Slot Modal -->
   <div id="slot-form-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-emeraldCard border border-gold/40 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+    <div class="bg-emeraldCard border border-gold/40 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
       <h3 class="font-display text-2xl font-bold text-gold-light">Reserve Family Slot</h3>
       <p id="slot-form-subtitle" class="text-xs text-ivory/65 mt-1 mb-4"></p>
 
-      <form id="slot-form" onsubmit="submitSlotForm(event)" class="space-y-4">
+      <form id="slot-form" onsubmit="submitSlotForm(event)" class="space-y-3.5">
         <input type="text" id="input-website" tabindex="-1" autocomplete="off" class="hidden" />
 
         <div>
-          <label class="block text-xs font-semibold text-ivory/85 mb-1.5">
+          <label class="block text-xs font-semibold text-ivory/85 mb-1">
             <span data-i18n="familyNameLabel">Ime Familije / Family Name</span> <span class="text-gold">*</span>
           </label>
           <input type="text" id="input-family-name" required maxlength="60" placeholder="e.g. Familija Hodžić"
@@ -436,7 +432,16 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-ivory/85 mb-1.5">
+          <label class="block text-xs font-semibold text-ivory/85 mb-1">
+            <span data-i18n="emailLabel">Email (for Confirmation / za Potvrdu)</span>
+            <span class="text-[10px] font-normal text-emerald-300/80 ml-1" data-i18n="privateNote">(Private — Board Only)</span>
+          </label>
+          <input type="email" id="input-family-email" maxlength="100" placeholder="name@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-ivory/15 focus:border-gold focus:outline-none text-sm text-ivory placeholder-ivory/35" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-ivory/85 mb-1">
             <span data-i18n="phoneLabel">Telefon / Phone Number</span>
             <span class="text-[10px] font-normal text-emerald-300/80 ml-1" data-i18n="privateNote">(Private — Board Only)</span>
           </label>
@@ -445,7 +450,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-ivory/85 mb-1.5">
+          <label class="block text-xs font-semibold text-ivory/85 mb-1">
             <span data-i18n="noteLabel">Napomena / Optional Note</span>
             <span class="text-[10px] font-normal text-emerald-300/80 ml-1" data-i18n="privateNote">(Private — Board Only)</span>
           </label>
@@ -454,10 +459,10 @@
         </div>
 
         <div class="p-3 rounded-xl bg-gold/10 border border-gold/25 text-[11px] text-ivory/80 leading-relaxed">
-          <strong class="text-gold-light">Privacy &amp; Confirmation:</strong> Your family name will only display inside BHCC (never publicly online). New names are submitted to Omer &amp; Emina for quick approval.
+          <strong class="text-gold-light">Privacy &amp; Confirmation:</strong> Your family name displays only inside BHCC (never publicly online). Enter your email to receive an instant confirmation.
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2">
+        <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="closeSlotFormModal()" class="px-4 py-2.5 rounded-xl bg-emeraldDeep border border-ivory/15 text-xs font-semibold text-ivory/80 hover:text-ivory transition">Cancel</button>
           <button type="submit" id="btn-submit-slot" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-bold transition shadow-lg shadow-gold/15">
             Confirm Reservation
@@ -473,18 +478,22 @@
       <div id="result-icon" class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center"></div>
       <h3 id="result-title" class="font-display text-2xl font-bold text-gold-light"></h3>
       <p id="result-body" class="text-xs sm:text-sm text-ivory/80 mt-2 leading-relaxed"></p>
-      <button onclick="closeResultModal()" class="mt-5 px-6 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold transition">
-        Done / U redu
-      </button>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <button onclick="closeResultModal(false)" class="px-5 py-2.5 rounded-xl bg-emeraldElevated hover:bg-emeraldDeep border border-gold/30 text-gold-light text-xs font-bold transition">
+          Book Another Slot
+        </button>
+        <button onclick="closeResultModal(true)" class="px-6 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold transition">
+          Done / U redu
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CONFIGURATION
+    // 1. CONFIGURATION (NO TV KEY STORED IN PUBLIC HTML)
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoIyh0gevV4enIEAoUgg-Gm-XeveK7DvwfhmL_sFTytVzVLXFEIFXLNU0JAJBZbTTu/exec";
-    const TV_VIEW_KEY = "bhcc2027tv";
 
     const TV_POLL_MS = 30000;
     const APP_POLL_MS = 60000;
@@ -570,7 +579,9 @@
         fri: "Pet / Fri", sat: "Sub / Sat", sun: "Ned / Sun",
         copyLink: "Copy Sign-Up Link",
         modalFooterNote: "Family names are kept private online. Contact Omer or Emina for edits.",
-        familyNameLabel: "Ime Familije / Family Name", phoneLabel: "Telefon / Phone Number",
+        familyNameLabel: "Ime Familije / Family Name",
+        emailLabel: "Email (for Confirmation / za Potvrdu)",
+        phoneLabel: "Telefon / Phone Number",
         noteLabel: "Napomena / Optional Note", privateNote: "(Private — Board Only)",
         signUpBtn: "+ Prijavi se / Sign Up", reservedLabel: "Rezervisano / Reserved",
         pendingLabel: "Na čekanju / Pending", fullBadge: "Popunjeno / Full", openBadge: "Slobodno / Open",
@@ -588,7 +599,9 @@
         fri: "Petak", sat: "Subota", sun: "Nedjelja",
         copyLink: "Kopiraj Link za Prijavu",
         modalFooterNote: "Imena familija su privatna online. Za izmjene pozovite Omera ili Eminu.",
-        familyNameLabel: "Ime Familije", phoneLabel: "Broj Telefona",
+        familyNameLabel: "Ime Familije",
+        emailLabel: "Email (za potvrdu prijave)",
+        phoneLabel: "Broj Telefona",
         noteLabel: "Napomena (Opcionalno)", privateNote: "(Privatno — Samo za Odbor)",
         signUpBtn: "+ Prijavi se", reservedLabel: "Rezervisano",
         pendingLabel: "Na čekanju", fullBadge: "Popunjeno", openBadge: "Slobodno",
@@ -606,7 +619,9 @@
         fri: "Friday", sat: "Saturday", sun: "Sunday",
         copyLink: "Copy Sign-Up Link",
         modalFooterNote: "Family names are kept private online. Contact Omer or Emina for changes.",
-        familyNameLabel: "Family Name", phoneLabel: "Phone Number",
+        familyNameLabel: "Family Name",
+        emailLabel: "Email (for Instant Confirmation)",
+        phoneLabel: "Phone Number",
         noteLabel: "Optional Note", privateNote: "(Private — Board Only)",
         signUpBtn: "+ Sign Up", reservedLabel: "Reserved",
         pendingLabel: "Pending Approval", fullBadge: "Full", openBadge: "Open",
@@ -633,7 +648,7 @@
 
     function isWeekendDay(iso) {
       const dow = parseIsoDate(iso).getDay();
-      return dow === 5 || dow === 6 || dow === 0; // Fri, Sat, Sun
+      return dow === 5 || dow === 6 || dow === 0;
     }
 
     function formatDisplayDate(iso) {
@@ -693,7 +708,7 @@
       const url = new URL(window.location.href);
       url.search = "";
       url.hash = "";
-      url.pathname = url.pathname.replace(/(index|tv-calendar|tv-nights)\.html$/i, "");
+      url.pathname = url.pathname.replace(/index\.html$/i, "");
       return url.toString();
     }
 
@@ -720,35 +735,39 @@
       }, 4500);
     }
 
-    function showResultModal(isPending, dateIso, familyName) {
+    function showResultModal(isPending, dateIso, familyName, email, userEmailSent) {
       const modal = document.getElementById("result-modal");
       const card = document.getElementById("result-modal-card");
       const icon = document.getElementById("result-icon");
       const title = document.getElementById("result-title");
       const body = document.getElementById("result-body");
 
+      const emailNote = userEmailSent && email
+        ? `<br><br><span class="text-emerald-300 font-semibold">Confirmation email sent to ${escapeHtml(email)}.</span>`
+        : "";
+
       if (isPending) {
         card.className = "bg-emeraldCard border border-amber-400/50 rounded-2xl max-w-md w-full p-6 shadow-2xl text-center";
         icon.className = "w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-amber-500/20 border border-amber-400/40 text-amber-300";
         icon.innerHTML = `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
         title.textContent = "Submitted for Approval / Poslano na Odobrenje";
-        body.innerHTML = `Hvala! Your request for <strong>${escapeHtml(formatShortDate(dateIso))}</strong> (${escapeHtml(familyName)}) has been received and your spot is temporarily held. Omer &amp; Emina have been notified by email to confirm your reservation.`;
+        body.innerHTML = `Hvala! Your request for <strong>${escapeHtml(formatShortDate(dateIso))}</strong> (${escapeHtml(familyName)}) has been received and your spot is temporarily held. Omer &amp; Emina have been notified to confirm your reservation.${emailNote}`;
       } else {
         card.className = "bg-emeraldCard border border-emerald-400/50 rounded-2xl max-w-md w-full p-6 shadow-2xl text-center";
         icon.className = "w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-emerald-500/20 border border-emerald-400/40 text-emerald-300";
         icon.innerHTML = `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
         title.textContent = "Reservation Confirmed / Prijava Potvrđena";
-        body.innerHTML = `Hvala! <strong>${escapeHtml(familyName)}</strong> is confirmed for <strong>${escapeHtml(formatShortDate(dateIso))}</strong>. For privacy, family names are displayed only inside BHCC.`;
+        body.innerHTML = `Hvala! <strong>${escapeHtml(familyName)}</strong> is confirmed for <strong>${escapeHtml(formatShortDate(dateIso))}</strong>. For privacy, family names are displayed only inside BHCC.${emailNote}`;
       }
 
       modal.classList.remove("hidden");
     }
 
-    function closeResultModal() {
+    function closeResultModal(alsoCloseDayModal) {
       document.getElementById("result-modal").classList.add("hidden");
+      if (alsoCloseDayModal) closeDayModal();
     }
 
-    // TV-only helper: displays real member family names
     function formatTvSlotChip(i, s, sizeClass) {
       if (isSlotTaken(s)) {
         if (s.pending) {
@@ -772,9 +791,8 @@
       }
 
       try {
-        const activeKey = appState.tvKey || TV_VIEW_KEY;
-        const qs = appState.tvMode
-          ? `?view=tv&key=${encodeURIComponent(activeKey)}&t=${Date.now()}`
+        const qs = appState.tvMode && appState.tvKey
+          ? `?view=tv&key=${encodeURIComponent(appState.tvKey)}&t=${Date.now()}`
           : `?t=${Date.now()}`;
 
         const res = await fetch(`${APPS_SCRIPT_URL}${qs}`, { cache: "no-store" });
@@ -816,7 +834,6 @@
       const allDays = getSortedDays(season);
       const iftarDays = allDays.filter((d) => d.isIftar);
 
-      // Highlighted nights for Focus & TV-Nights: all open Iftar days + any blocked Fri/Sat/Sun big events during Ramazan
       const focusNights = allDays.filter((d) => {
         if (d.isIftar) return true;
         if (!d.specialEvent) return false;
@@ -825,7 +842,6 @@
         return (isRamazanDay && isWeekendDay(d.date)) || isBigEvent;
       });
 
-      // All days with a Special Event or Guest Speaker note in Col L
       const specialEvents = allDays.filter((d) => d.specialEvent && d.specialEvent.trim() !== "");
 
       let totalSlots = 0, filledSlots = 0, openDaysCount = 0;
@@ -916,7 +932,6 @@
         .join("");
     }
 
-    // PUBLIC CALENDAR (NO FAMILY NAMES — PRIVACY SAFE FOR FACEBOOK)
     function renderPublicCalendarView(allDays) {
       const grid = document.getElementById("calendar-grid");
       if (!allDays.length) return;
@@ -1011,7 +1026,6 @@
       grid.innerHTML = html;
     }
 
-    // PUBLIC FOCUS VIEW: ACTIVE IFTAR NIGHTS + BLOCKED BIG EVENTS (NO FAMILY NAMES)
     function renderPublicFocusView(focusNights) {
       const container = document.getElementById("view-focus");
       if (!focusNights.length) {
@@ -1022,7 +1036,6 @@
       container.innerHTML = focusNights.map((day) => {
         const ev = parseEventText(day.specialEvent);
 
-        // Blocked whole-day special event card (e.g., 27. Noć, Omladinski Iftar)
         if (!day.isIftar && ev) {
           return `
             <div class="bg-sky-950/60 border border-sky-400/50 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-lg">
@@ -1138,7 +1151,6 @@
       }).join("");
     }
 
-    // CENTER 55" TV VIEW (SHOWS MEMBER FAMILY NAMES + EVENTS + AKŠAM & JACIJA)
     function renderTvView(season, allDays, iftarDays, focusNights, specialEvents, openDaysCount, remainingSlots, totalSlots, nextIftar, vaktijaDay, isTodayVaktija) {
       const isNightsView = appState.tvLayout === "nights";
       document.getElementById("tv-title").textContent = isNightsView
@@ -1168,7 +1180,6 @@
         document.getElementById("tv-next-hosts").innerHTML = nextHtml;
       }
 
-      // Upcoming Special Events box in TV sidebar
       const tvEventsBox = document.getElementById("tv-events-box");
       const tvEventsList = document.getElementById("tv-events-list");
       const todayIso = getLocalIsoDate();
@@ -1180,7 +1191,8 @@
         tvEventsList.innerHTML = eventsToShow
           .map((d) => {
             const ev = parseEventText(d.specialEvent);
-            return `<div class="truncate"><span class="text-gold-light font-bold">${MONTH_SHORT[parseIsoDate(d.date).getMonth()]} ${parseIsoDate(d.date).getDate()}:</span> <span class="text-ivory font-semibold">${escapeHtml(ev.title)}</span></div>`;
+            const dt = parseIsoDate(d.date);
+            return `<div class="truncate"><span class="text-gold-light font-bold">${MONTH_SHORT[dt.getMonth()]} ${dt.getDate()}:</span> <span class="text-ivory font-semibold">${escapeHtml(ev.title)}</span></div>`;
           })
           .join("");
       } else {
@@ -1195,7 +1207,6 @@
           </div>`)
         .join("");
 
-      // TV VIEW 1: Full 6-Week Calendar with Family Names, Speakers/Events & Akšam/Jacija
       const tvCal = document.getElementById("tv-calendar-cells");
       if (allDays.length) {
         const firstDate = parseIsoDate(allDays[0].date);
@@ -1282,7 +1293,6 @@
         tvCal.innerHTML = calHtml;
       }
 
-      // TV VIEW 2: 12-Night Zoomed Grid (Family Names + Blocked Weekend Events)
       const tvFocus = document.getElementById("tv-grid-focus");
       tvFocus.innerHTML = focusNights.slice(0, 12).map((day) => {
         const ev = parseEventText(day.specialEvent);
@@ -1345,7 +1355,6 @@
       }).join("");
     }
 
-    // PUBLIC DAY MODAL (NO FAMILY NAMES)
     function renderDayModal(dateIso) {
       const day = appState.season.days?.[dateIso];
       if (!day) return;
@@ -1440,10 +1449,10 @@
       }
     }
 
-    function enterTvMode(layout = "calendar", tvKey = TV_VIEW_KEY) {
+    function enterTvMode(layout, tvKey) {
       appState.tvMode = true;
       appState.tvLayout = layout === "nights" ? "nights" : "calendar";
-      appState.tvKey = tvKey || TV_VIEW_KEY;
+      appState.tvKey = tvKey;
 
       document.body.classList.add("tv-mode");
       document.getElementById("app-view").classList.add("hidden");
@@ -1507,6 +1516,20 @@
       appState.selectedDayDate = null;
     }
 
+    function loadSessionProfile() {
+      try {
+        return JSON.parse(sessionStorage.getItem("bhcc_iftar_profile") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveSessionProfile(familyName, email, phone) {
+      try {
+        sessionStorage.setItem("bhcc_iftar_profile", JSON.stringify({ familyName, email, phone }));
+      } catch (e) {}
+    }
+
     function openSlotForm(dateIso, slotNum) {
       const day = appState.season.days?.[dateIso];
       if (!day) return;
@@ -1514,10 +1537,12 @@
         showToast("This slot is already reserved.", "error");
         return;
       }
+      const saved = loadSessionProfile();
       appState.editingSlot = { date: dateIso, slotNum };
       document.getElementById("slot-form-subtitle").textContent = `${formatShortDate(dateIso)} (${day.hijri}) • ${slotNum}. Familija`;
-      document.getElementById("input-family-name").value = "";
-      document.getElementById("input-family-phone").value = "";
+      document.getElementById("input-family-name").value = saved.familyName || "";
+      document.getElementById("input-family-email").value = saved.email || "";
+      document.getElementById("input-family-phone").value = saved.phone || "";
       document.getElementById("input-family-note").value = "";
       document.getElementById("input-website").value = "";
       document.getElementById("slot-form-modal").classList.remove("hidden");
@@ -1535,6 +1560,7 @@
 
       const { date, slotNum } = appState.editingSlot;
       const familyName = document.getElementById("input-family-name").value.trim();
+      const email = document.getElementById("input-family-email").value.trim();
       const phone = document.getElementById("input-family-phone").value.trim();
       const note = document.getElementById("input-family-note").value.trim();
       const website = document.getElementById("input-website").value.trim();
@@ -1553,7 +1579,7 @@
           const res = await fetch(APPS_SCRIPT_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ date, slotNum, familyName, phone, note, website }),
+            body: JSON.stringify({ date, slotNum, familyName, email, phone, note, website }),
           });
           const result = await res.json();
           if (!result.ok) {
@@ -1563,22 +1589,28 @@
               fetchSheetData(true);
               return;
             }
+            if (result.error === "PENDING_LIMIT") {
+              showToast("Online requests are temporarily full for unverified names. Please text/call Omer or Emina to reserve.", "warning");
+              return;
+            }
             throw new Error(result.error || "Save failed");
           }
 
+          saveSessionProfile(familyName, email, phone);
           await fetchSheetData(true);
           closeSlotFormModal();
-          showResultModal(result.status === "pending", date, familyName);
+          showResultModal(result.status === "pending", date, familyName, email, !!result.userEmailSent);
         } else {
+          saveSessionProfile(familyName, email, phone);
           if (!appState.season.days[date].slots) appState.season.days[date].slots = {};
           appState.season.days[date].slots[String(slotNum)] = { status: "reserved", pending: false, familyName: "" };
           renderAll();
           closeSlotFormModal();
-          showResultModal(false, date, familyName);
+          showResultModal(false, date, familyName, email, false);
         }
       } catch (err) {
         console.error(err);
-        showToast("Could not save reservation. Please try again.", "error");
+        showToast(err.message || "Could not save reservation. Please try again.", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Confirm Reservation";
@@ -1602,7 +1634,7 @@
       showToast("Sign-up link copied!", "info");
     }
 
-    // Boot
+    // Boot: TV mode ONLY activates when both ?tv= AND &key= are passed privately (e.g. inside AbleSign)
     (function init() {
       setViewMode(appState.viewMode);
       updateTvClock();
@@ -1610,13 +1642,10 @@
 
       const params = new URLSearchParams(window.location.search);
       const tvParam = params.get("tv");
-      const modeParam = params.get("mode");
-      const keyParam = params.get("key") || TV_VIEW_KEY;
+      const keyParam = (params.get("key") || "").trim();
 
-      if (tvParam === "calendar" || tvParam === "nights") {
+      if ((tvParam === "calendar" || tvParam === "nights") && keyParam) {
         enterTvMode(tvParam, keyParam);
-      } else if (modeParam === "display") {
-        enterTvMode("calendar", keyParam);
       }
 
       fetchSheetData(false);
